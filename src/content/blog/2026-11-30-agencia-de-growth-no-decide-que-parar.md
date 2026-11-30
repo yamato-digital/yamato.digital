@@ -3,7 +3,7 @@ slug: "agencia-de-growth-no-decide-que-parar"
 title: "Tu agencia de growth no va a decidir qué parar"
 date: "2026-11-30"
 cover: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=80"
-excerpt: "La mayoría de los experimentos de growth fallan. Y una agencia que cobra por horas o por medios no gana nada cortándolos. Qué hacer con eso."
+excerpt: "La mayoría de los experimentos de growth fallan. Una agencia de growth que cobra por horas o por medios no gana nada cortándolos. Qué hacer con eso."
 keywords: "agencia de growth, agencia de growth marketing, growth marketing, experimentos de growth, retainer agencia, porcentaje de medios, startups España"
 ---
 
@@ -15,7 +15,7 @@ Esto no va de agencias en general. Eso ya lo contamos cuando comparamos [Fractio
 
 Optimizely, que vive de que la gente haga tests, analizó 173.000 experimentos en su plataforma. Su conclusión: <a href="https://www.optimizely.com/insights/top-10-takeaways-from-the-experimentation-playbook/" target="_blank" rel="noopener noreferrer">solo el 12 % mejora de forma significativa la métrica principal</a>. Y añade que los equipos tienen más o menos las mismas probabilidades de ver un resultado negativo que uno positivo.
 
-Léelo otra vez. De cada cien experimentos bien montados, unos doce ganan. El resto no gana o, directamente, empeora las cosas.
+Léelo otra vez. De cada cien experimentos, unos doce ganan. El resto no gana o, directamente, empeora las cosas.
 
 Eso no es un problema del método. Es el método. El [growth marketing](https://yamato.digital/growth-marketing) funciona porque prueba mucho, mide en serio y descarta casi todo. El valor no está en los doce que ganan. Está en tener el estómago de matar a los ochenta y ocho a tiempo, antes de que se conviertan en una línea fija del presupuesto.
 
