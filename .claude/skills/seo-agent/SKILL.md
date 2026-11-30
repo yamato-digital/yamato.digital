@@ -1,6 +1,6 @@
 ---
 name: seo-agent
-description: Agente SEO semanal de yamato.digital. Lee Google Search Console y Bing Webmaster Tools desde Chrome (sesión de Ignacio), detecta posts del blog con oportunidades (CTR bajo, caídas, consultas sin buena página), revisa por qué hay páginas sin indexar y propone cómo arreglarlo, pide la indexación de las URLs listas, reescribe title/excerpt (máx. 3 posts por ciclo) con la voz de YAMATO y abre un PR con el informe. Úsalo cuando pidan "pasa el agente SEO", "ciclo SEO semanal", "revisa Search Console", "revisa Bing Webmaster", "páginas sin indexar", "qué posts están cayendo" o desde la tarea programada.
+description: Agente SEO semanal de yamato.digital. Lee Google Search Console, Bing Webmaster Tools y Ahrefs Site Audit desde Chrome (sesión de Ignacio), detecta posts del blog con oportunidades (CTR bajo, caídas, consultas sin buena página), revisa por qué hay páginas sin indexar y propone cómo arreglarlo, pide la indexación de las URLs listas, corrige los problemas técnicos que detecta Ahrefs (meta descriptions, schema, enlaces internos), reescribe title/excerpt (máx. 3 posts por ciclo) con la voz de YAMATO y abre un PR con el informe. Úsalo cuando pidan "pasa el agente SEO", "ciclo SEO semanal", "revisa Search Console", "revisa Bing Webmaster", "revisa Ahrefs", "auditoría de Ahrefs", "páginas sin indexar", "qué posts están cayendo" o desde la tarea programada.
 ---
 
 # Agente SEO semanal — yamato.digital
@@ -14,11 +14,12 @@ Agente de flujo con aprobación humana: **propone en un PR, nunca publica**. Tod
 - Máximo **3 posts modificados** por ciclo.
 - No tocar un post modificado por el agente en las **últimas 8 semanas** (ver `seo-agent/changes.jsonl`) ni posts publicados hace **menos de 4 semanas**.
 - No tocar ficheros que ya estén en **otro PR abierto** (`gh pr list --state open --json number,files`), incluido un PR anterior del agente sin mergear. Si el PR del agente de la semana pasada sigue abierto, no abras otro: comenta en el informe que está pendiente de revisión.
-- Las páginas que no son del blog (`/`, `/servicios`, `/fractional-cmo`…) solo se **comentan** en el informe; no se editan.
+- Las páginas que no son del blog (`/`, `/servicios`, `/fractional-cmo`…) solo se **comentan** en el informe, con una excepción: las correcciones técnicas de Ahrefs de la sección 1f (meta description y title del `head` de la ruta, schema JSON-LD, enlaces internos que apuntan a una redirección o a `http://`). El texto visible de esas páginas no se toca.
 - Nunca push a `main`, nunca merge, nunca `--force`.
 - `title` es también el H1, el `og:title` y el schema; `excerpt` es la meta description y la tarjeta del índice. Toda reescritura pasa por la skill **yamato-voice** (español de España, sin clickbait, sin AI slop).
+- En Ahrefs **solo leer**, sin excepciones: no pulsar «New crawl», «Patch it», «Batch AI», «Fix with Letaido», «Submit to IndexNow», «Create new issue», «Upgrade» ni nada de la configuración del proyecto.
 - En Search Console y en Bing Webmaster Tools **solo leer, con una excepción**: el agente sí pide la indexación de las URLs clasificadas como «lista para pedir indexación» (sección 1e). Todo lo demás sigue prohibido: no cambiar configuración, usuarios ni sitemaps, no pulsar «Validar corrección», no activar IndexNow, no bloquear ni retirar URLs. Si algo de eso hace falta, se propone en el informe para que lo haga Ignacio.
-- Los problemas de indexación (redirecciones, `vercel.json`, `noindex`, sitemap, canonicals) **solo se proponen** en el informe con el cambio exacto; no se aplican en el PR.
+- Los problemas de indexación (redirecciones, `vercel.json`, `noindex`, sitemap, canonicals, `robots`) **solo se proponen** en el informe con el cambio exacto; no se aplican en el PR, aunque vengan de Ahrefs.
 
 ## Ciclo
 
@@ -122,6 +123,38 @@ La única acción de escritura permitida en Search Console y en Bing. Solo para 
 4. **Bing**: en `https://www.bing.com/webmasters/submiturl?siteUrl=https://yamato.digital/` mira primero la lista «Submitted Urls list» y la de IndexNow: no reenvíes lo enviado en los últimos 7 días. Para el resto, «Submit URLs», una URL por línea, «Submit», y comprueba el mensaje «Success: N URLs submitted».
 5. **Registro**: en el informe, sección «Solicitudes de indexación», lista cada URL con buscador, fecha y resultado (solicitada / error / omitida y por qué).
 
+### 1f. Ahrefs Site Audit (Claude in Chrome)
+
+Ahrefs rastrea la web una vez por semana (los martes; proyecto «Yamato», id `10491208`) y manda un email desde `sa@ahrefs.com` solo cuando aparecen problemas nuevos. La API de Ahrefs no sirve (plan Free, 0 unidades; Site Audit devuelve «Insufficient plan»), así que se lee la web con la sesión de Ignacio en Chrome. No dependas del email: lee Ahrefs igualmente cada semana. Si Ahrefs pide iniciar sesión o no carga, anótalo en el informe («Ahrefs sin datos: <motivo>») y sigue con el resto del ciclo.
+
+URLs y manías comprobadas (30/11/2026):
+
+- Todos los problemas: `https://app.ahrefs.com/site-audit/10491208/issues`. Arriba sale la fecha del último rastreo y con cuál se compara («24 Nov · Compare with: 17 Nov»). Por cada problema: URLs afectadas, cambio, añadidas, nuevas, eliminadas.
+- Es una SPA lenta: tras navegar, espera ~6 s antes de leer. `get_page_text` a veces devuelve solo el menú; entonces lee `document.body.innerText` con `javascript_tool` tras esperar.
+- Las URLs afectadas de cada problema están en su «data explorer» (el enlace «View» del email funciona sin el parámetro `current=` y abre el último rastreo). Las URLs **no** son enlaces `<a>`: sácalas de `innerText` con la expresión regular `https?://[^\s]+` sobre el texto que va después de la cabecera de la tabla.
+- Sin comprobar todavía: llegar al detalle de cada problema haciendo clic desde la lista de problemas. Cuando lo hagas, anota aquí lo que funcione (en el mismo PR).
+
+Pasos:
+
+1. Lee la lista de problemas y apunta, por cada uno, el recuento y el cambio frente al rastreo anterior. Compara con la sección de Ahrefs del último informe.
+2. Para cada problema de la tabla de abajo marcado como «corregir» o «proponer», abre su detalle y saca las URLs afectadas.
+3. **Antes de corregir, comprueba que el problema sigue ahí**, porque el rastreo puede tener casi una semana: mira la URL en producción (`curl -s <url>` y busca el `<title>`, la `meta name="description"` o el `application/ld+json`) y el código en `origin/main`. Si ya está arreglado, o lo arregla un PR abierto (`gh pr list --state open --json number,files`), no lo toques y anótalo como «ya resuelto».
+4. Clasifica y actúa según la tabla.
+
+| Problema en Ahrefs | Qué hace el agente |
+|---|---|
+| Meta description too short / too long, Title too short / too long, en **posts del blog** | Corregir el `excerpt` o el `title` del `.md` **dentro del límite de 3 posts y de la regla de 8 / 4 semanas** (cuentan igual que los cambios de la sección 4), con la skill yamato-voice, y registrarlo en `changes.jsonl` con `"reason":"ahrefs: <problema>"`. Si el post no cabe en el límite, va a «Pendiente». Prioriza los nuevos de esta semana y los posts con impresiones; **no reescribas en bloque** todos los títulos largos. |
+| Meta description too short / too long, Title too short / too long, en **páginas que no son del blog** | Corregir la `meta name="description"` / `og:description` o el `title` en el `head` de la ruta (`src/routes/<ruta>.tsx`), con yamato-voice, como mucho **4 rutas por ciclo**. Las legales (`/aviso-legal`, `/politica-*`) basta con una descripción sencilla y correcta. |
+| Article page missing Article schema / Organization schema missing or incomplete | Comprobar que la URL es de verdad un post (`/blog/<slug>`) o la página que debería llevar ese schema. Si el fallo es de la plantilla (`src/routes/blog.$slug.tsx`, `src/routes/__root.tsx`…), corregirlo en la plantilla sin inventar datos (nada de premios, valoraciones ni cifras). Si solo falla en algunos posts, buscar la causa (frontmatter vacío, ruta distinta) y explicarla. |
+| HTTPS page has internal links to HTTP / Page has links to redirect | Cambiar el enlace por la URL final `https://` en el `.md` o en el componente. Es un cambio de enlace, no de texto, y no cuenta en el límite de 3 posts. |
+| Redirect chain, 3XX redirect, HTTP to HTTPS redirect, 4XX/5XX | Solo proponer (con la línea exacta para `vercel.json` si aplica). Las redirecciones a propósito de `vercel.json` y `REDIRECTED_POSTS` son esperadas. |
+| Page has only one dofollow incoming internal link, páginas huérfanas | Solo proponer enlaces internos concretos (desde qué post y con qué texto); se pueden aplicar como los 1–2 enlaces de la sección 4 si ese post ya se toca. |
+| Changed pages not submitted to IndexNow | Solo proponer (IndexNow se configura fuera del repo). |
+| Title tag changed, Meta description changed, H1 tag changed, Word count changed | Informativos: ignorar, salvo que el cambio no venga de ningún PR conocido. |
+| Cualquier otro | Leer su «Why and how to fix», decidir corregir / proponer / ignorar con estas mismas reglas y anotarlo. Ante la duda, proponer. |
+
+Los cambios de código de esta sección van en el mismo PR del agente y se comprueban con `npm run build` en el worktree (si no hay `node_modules`, `npm ci` antes). Si el build falla y no lo arreglas, quita esos cambios y déjalos como propuesta en el informe.
+
 ### 2. Detectar oportunidades
 
 El sitio tiene poco volumen (del orden de 300–400 impresiones y 10–20 clics cada 28 días a finales de 2026). Con estos números las caídas semana a semana son ruido: **no actúes por variaciones pequeñas**. Señales que sí cuentan (umbral mínimo: 15 impresiones en la ventana actual):
@@ -177,18 +210,19 @@ En el worktree:
   4. Indexación en Google: indexadas / sin indexar (vs. el último informe), tabla por motivo con estado en producción de cada URL (ya resuelta, esperada o problema) y la propuesta concreta para cada problema (línea de `vercel.json`, enlaces internos, canonical…), más qué motivos conviene «Validar corrección».
   4b. URLs sin indexar (revisión URL a URL): tabla con URL, estado en Google, estado en Bing, días publicada, enlaces internos, clasificación (reciente, lista para pedir indexación, con problema, atascada) y acción; al final, la sección «Solicitudes de indexación» con lo que el agente ha pedido en Google y enviado en Bing (sección 1e) y lo que queda pendiente.
   5. Bing Webmaster Tools: rendimiento (vs. periodo anterior), páginas y palabras clave destacadas, recomendaciones, errores del explorador de sitios, sitemap e IndexNow, cada problema con su propuesta. O «Bing sin datos: <motivo>».
+  5b. Ahrefs Site Audit: fecha del rastreo, Health Score y recuentos (errores, avisos, notas) frente al rastreo anterior; tabla por problema con URLs afectadas, decisión (corregido en este PR / ya resuelto / propuesto / ignorado) y el cambio hecho o propuesto; resultado de `npm run build`. O «Ahrefs sin datos: <motivo>».
   6. Pendiente: posts descartados, páginas no-blog, refrescos sugeridos, ideas de posts.
 
-Si hay al menos un cambio en un post:
+Si hay al menos un cambio en un post o una corrección de Ahrefs:
 
 ```bash
-git add src/content/blog/<ficheros tocados> seo-agent/changes.jsonl seo-agent/reports/$FECHA.md
-git commit -m "SEO agent: ajustes de title/excerpt ($FECHA)"
+git add src/content/blog/<ficheros tocados> src/routes/<ficheros tocados> src/components/<ficheros tocados> seo-agent/changes.jsonl seo-agent/reports/$FECHA.md
+git commit -m "SEO agent: ajustes de title/excerpt y correcciones de Ahrefs ($FECHA)"
 git push -u origin "seo-agent/$FECHA"
 gh pr create --base main --head "seo-agent/$FECHA" --title "SEO agent $FECHA: <n> posts" --body-file seo-agent/reports/$FECHA.md
 ```
 
-Si no hay cambios en posts pero el informe trae propuestas de indexación (Google o Bing) que requieren acción, abre igualmente el PR solo con el informe:
+Si no hay cambios en posts ni correcciones de Ahrefs pero el informe trae propuestas (Google, Bing o Ahrefs) que requieren acción, abre igualmente el PR solo con el informe:
 
 ```bash
 git add seo-agent/reports/$FECHA.md
@@ -197,16 +231,16 @@ git push -u origin "seo-agent/$FECHA"
 gh pr create --base main --head "seo-agent/$FECHA" --title "SEO agent $FECHA: informe sin cambios en posts" --body-file seo-agent/reports/$FECHA.md
 ```
 
-`git add` solo con rutas explícitas, nunca `-A` ni `.`. Si no hay cambios en posts ni propuestas que requieran acción, no abras PR.
+`git add` solo con rutas explícitas (las que existan y hayas tocado), nunca `-A` ni `.`. Si no hay cambios en posts ni propuestas que requieran acción, no abras PR.
 
 Al terminar: `cd "<raíz del repo>" && git worktree remove "$WT"` (si no hubo PR, borra también la rama local con `git branch -D "seo-agent/$FECHA"`).
 
 ### 7. Respuesta final
 
-3–6 líneas: enlace al PR (o "sin cambios"), posts tocados, lo más relevante del informe, cuántas páginas sin indexar hay y qué URLs ha pedido indexar el agente y qué acciones de indexación quedan para Ignacio (en Google y en Bing).
+3–6 líneas: enlace al PR (o "sin cambios"), posts tocados, correcciones de Ahrefs aplicadas (y Health Score), lo más relevante del informe, cuántas páginas sin indexar hay y qué URLs ha pedido indexar el agente y qué acciones de indexación quedan para Ignacio (en Google y en Bing).
 
 ## Pendiente de configurar
 
 - **Slack**: sin canal definido. Cuando lo haya, publicar el resumen allí tras abrir el PR.
-- **Citas en IA (AI Overviews, ChatGPT)**: fuera por ahora; Ahrefs está en plan gratuito y Semrush sin unidades de API.
+- **Citas en IA (AI Overviews, ChatGPT)**: fuera por ahora; la API de Ahrefs está en plan gratuito (de Ahrefs solo se lee Site Audit desde la web, sección 1f) y Semrush no tiene unidades de API.
 - **Tráfico desde IA**: el PR #40 añade Vercel Web Analytics. Cuando esté en `main` y tenga datos, añadir al informe las visitas por referrer (chatgpt.com, perplexity.ai, gemini…) con la herramienta `aggregate_pageviews` del conector de Vercel (proyecto `yamato-digital`).
