@@ -1,6 +1,6 @@
 ---
 name: seo-agent
-description: Agente SEO semanal de yamato.digital. Lee Google Search Console y Bing Webmaster Tools desde Chrome (sesión de Ignacio), detecta posts del blog con oportunidades (CTR bajo, caídas, consultas sin buena página), revisa por qué hay páginas sin indexar y propone cómo arreglarlo, reescribe title/excerpt (máx. 3 posts por ciclo) con la voz de YAMATO y abre un PR con el informe. Úsalo cuando pidan "pasa el agente SEO", "ciclo SEO semanal", "revisa Search Console", "revisa Bing Webmaster", "páginas sin indexar", "qué posts están cayendo" o desde la tarea programada.
+description: Agente SEO semanal de yamato.digital. Lee Google Search Console y Bing Webmaster Tools desde Chrome (sesión de Ignacio), detecta posts del blog con oportunidades (CTR bajo, caídas, consultas sin buena página), revisa por qué hay páginas sin indexar y propone cómo arreglarlo, pide la indexación de las URLs listas, reescribe title/excerpt (máx. 3 posts por ciclo) con la voz de YAMATO y abre un PR con el informe. Úsalo cuando pidan "pasa el agente SEO", "ciclo SEO semanal", "revisa Search Console", "revisa Bing Webmaster", "páginas sin indexar", "qué posts están cayendo" o desde la tarea programada.
 ---
 
 # Agente SEO semanal — yamato.digital
@@ -17,7 +17,7 @@ Agente de flujo con aprobación humana: **propone en un PR, nunca publica**. Tod
 - Las páginas que no son del blog (`/`, `/servicios`, `/fractional-cmo`…) solo se **comentan** en el informe; no se editan.
 - Nunca push a `main`, nunca merge, nunca `--force`.
 - `title` es también el H1, el `og:title` y el schema; `excerpt` es la meta description y la tarjeta del índice. Toda reescritura pasa por la skill **yamato-voice** (español de España, sin clickbait, sin AI slop).
-- En Search Console y en Bing Webmaster Tools **solo leer**: no cambiar configuración, usuarios ni sitemaps, no pedir indexación, no enviar URLs, no pulsar «Validar corrección» ni activar IndexNow. Si algo de eso hace falta, se propone en el informe para que lo haga Ignacio.
+- En Search Console y en Bing Webmaster Tools **solo leer, con una excepción**: el agente sí pide la indexación de las URLs clasificadas como «lista para pedir indexación» (sección 1e). Todo lo demás sigue prohibido: no cambiar configuración, usuarios ni sitemaps, no pulsar «Validar corrección», no activar IndexNow, no bloquear ni retirar URLs. Si algo de eso hace falta, se propone en el informe para que lo haga Ignacio.
 - Los problemas de indexación (redirecciones, `vercel.json`, `noindex`, sitemap, canonicals) **solo se proponen** en el informe con el cambio exacto; no se aplican en el PR.
 
 ## Ciclo
@@ -80,6 +80,15 @@ Bing alimenta también a ChatGPT Search, Copilot y DuckDuckGo, así que se revis
 
 Entrada: `https://www.bing.com/webmasters/home?siteUrl=https://yamato.digital/` (si el sitio está dado de alta como dominio o con otra URL, elígelo en el selector de sitios). Si alguna URL directa no carga, entra desde el menú lateral. Cuando confirmes las URLs que funcionan, déjalas anotadas en esta sección en el mismo PR (como se hizo con Search Console).
 
+URLs y manías comprobadas (30/11/2026):
+
+- Rendimiento: `https://www.bing.com/webmasters/searchperf?siteUrl=https://yamato.digital/`. Bing solo tiene datos desde el 13/11/2026; «Compare» no devuelve nada mientras no haya un periodo anterior con datos.
+- Recomendaciones: `https://www.bing.com/webmasters/seoreports?siteUrl=https://yamato.digital/` (`/recommendations` da «No pages found»). El detalle de cada aviso añade `&ruleId=<n>` y lista las páginas afectadas.
+- Mapas del sitio: `https://www.bing.com/webmasters/sitemaps?siteUrl=https://yamato.digital/`.
+- IndexNow: `https://www.bing.com/webmasters/indexnow?siteUrl=https://yamato.digital/`. La tabla va de 25 en 25; el botón con `aria-label="Go to next Page"` pasa de página.
+- Explorador de sitios: `filter=0` (todas) o `filter=12` (solo indexadas). Las carpetas (`blog`, `clientes`) se abren desplegando el árbol de la izquierda. La tabla es virtual: léela haciendo scroll del contenedor y recogiendo las filas `[role=row]`. El «Indexed» del gráfico incluye redirecciones; cruza siempre con el sitemap.
+- En la portada sale un aviso de Copilot que tapa el menú lateral; ciérralo con «Not now».
+
 Lee, una pestaña nueva por sección, con `get_page_text`:
 
 1. **Rendimiento de búsqueda** (Search Performance): rango de 1 mes y, si se puede, comparado con el periodo anterior. Totales de clics, impresiones, CTR y posición media, y las pestañas de **Páginas** y **Palabras clave**.
@@ -92,16 +101,26 @@ Los datos de Bing complementan a los de Google: una consulta o un post con seña
 
 ### 1d. Revisión URL a URL de las páginas sin indexar (Google y Bing)
 
-El informe de páginas de 1b va semanas por detrás y solo enseña ejemplos, así que cada semana se comprueba también, **URL a URL**, qué páginas del sitemap no están todavía en los índices. Solo lectura, como el resto.
+El informe de páginas de 1b va semanas por detrás y solo enseña ejemplos, así que cada semana se comprueba también, **URL a URL**, qué páginas del sitemap no están todavía en los índices. Esta sección solo lee; la solicitud de indexación va en 1e.
 
 1. **Lista de URLs**: descarga `https://yamato.digital/sitemap.xml` y quédate con todas sus `<loc>`. Para no inspeccionar todo cada semana, revisa: las URLs que el último informe no daba como indexadas en Google, las publicadas o añadidas al sitemap desde entonces y, una vez al mes (primer ciclo del mes) o si no hay informe anterior, todas.
-2. **Google, Inspección de URLs**: las URLs directas `/search-console/inspect?id=` dan 404; usa el cuadro «Inspeccionar cualquier URL» de la barra superior de Search Console (clic triple, escribe la URL, Enter y espera ~14 s). Lee el estado con `get_page_text`: «La URL está en Google», «La URL no está en Google» con su motivo («Descubierta/Rastreada: actualmente sin indexar», «Google no reconoce esta URL», etc.), último rastreo y canónica elegida por Google. Tras cada inspección cierra el resultado o vuelve a la portada antes de la siguiente para no leer un resultado anterior. **No pulses «Solicitar indexación».**
+2. **Google, Inspección de URLs**: las URLs directas `/search-console/inspect?id=` dan 404; usa el cuadro «Inspeccionar cualquier URL» de la barra superior de Search Console (clic triple, escribe la URL, Enter y espera ~14 s). Lee el estado con `get_page_text`: «La URL está en Google», «La URL no está en Google» con su motivo («Descubierta/Rastreada: actualmente sin indexar», «Google no reconoce esta URL», etc.), último rastreo y canónica elegida por Google. `get_page_text` devuelve la tabla de fondo, no el resultado: lee el panel con JS buscando el texto que va desde «<URL> Inspección de URLs PROBAR URL PUBLICADA». Tras cada inspección cierra el resultado o vuelve a la portada antes de la siguiente para no leer un resultado anterior. La solicitud de indexación se hace aparte, en 1e.
 3. **Bing, Explorador de sitios**: en `https://www.bing.com/webmasters/siteexplorer?siteUrl=https://yamato.digital/&filter=0` abre las carpetas (`blog`, `clientes`…) y saca la lista de URLs indexadas de `document.body.textContent` (la tabla es virtual y no todo sale en `get_page_text`). Cruza con el sitemap: lo que está en el sitemap y no aparece, o aparece sin indexar o con aviso, es «sin indexar en Bing». El operador `site:` de Bing no sirve para esto.
 4. **Diagnóstico de cada URL sin indexar** (en Google o en Bing): código en producción con los `curl` de 1b, que esté en el sitemap, canónica propia, sin `noindex`, cuántos enlaces internos recibe (`grep -rl "<slug>" src/content/blog src/routes`) y días desde su publicación. Clasifica:
    - **Reciente** (menos de 14 días publicada): normal, sin acción.
-   - **Lista para pedir indexación**: responde 200, canónica propia, enlazada; propón a Ignacio solicitarla en Google (cuota ~10 al día, ordénalas por prioridad: páginas de servicio y posts con impresiones primero) y enviarla en Bing desde «Envío de URL» (`https://www.bing.com/webmasters/submiturl?siteUrl=https://yamato.digital/`).
+   - **Lista para pedir indexación**: responde 200, canónica propia, enlazada; el agente pide su indexación en Google y la envía en Bing (sección 1e).
    - **Con problema**: huérfana o con pocos enlaces, contenido corto o duplicado, canónica distinta, error… con la propuesta concreta (enlaces internos desde qué post y con qué texto, redirección, canonical).
    - **Atascada**: ya se propuso pedir indexación en un informe anterior y sigue fuera tras 3 semanas; señálala aparte y propone mejoras de contenido o enlazado, no repetir la solicitud.
+
+### 1e. Solicitar indexación (Google y Bing)
+
+La única acción de escritura permitida en Search Console y en Bing. Solo para URLs clasificadas en 1d como **«lista para pedir indexación»**: nunca las recientes, las que tienen un problema sin resolver ni las atascadas.
+
+1. **Prioridad**: páginas de servicio y posts que tuvieron impresiones primero; las páginas legales, al final.
+2. **No repetir**: antes de pedir, mira la sección «Solicitudes de indexación» de los informes anteriores. Si una URL ya se pidió en las últimas 3 semanas, no se vuelve a pedir; si lleva 3 semanas o más pedida y sigue fuera, pasa a «atascada».
+3. **Google**: máximo **10 al día** (es la cuota de Search Console). Inspecciona la URL con «Inspeccionar cualquier URL» y comprueba en el panel que el resultado es de esa URL y que dice «La URL no está en Google». Después pulsa «Solicitar indexación» (si `find` no da un ref estable, un clic por JS sobre el botón visible cuyo texto empieza por «Solicitar indexación» funciona). La prueba en directo tarda ~30 s; espera el diálogo «Se ha solicitado la indexación» y ciérralo con «Cerrar» antes de la siguiente. Si sale un error de cuota, para y anota las URLs que faltan.
+4. **Bing**: en `https://www.bing.com/webmasters/submiturl?siteUrl=https://yamato.digital/` mira primero la lista «Submitted Urls list» y la de IndexNow: no reenvíes lo enviado en los últimos 7 días. Para el resto, «Submit URLs», una URL por línea, «Submit», y comprueba el mensaje «Success: N URLs submitted».
+5. **Registro**: en el informe, sección «Solicitudes de indexación», lista cada URL con buscador, fecha y resultado (solicitada / error / omitida y por qué).
 
 ### 2. Detectar oportunidades
 
@@ -156,7 +175,7 @@ En el worktree:
   2. Cambios de este PR (antes → después, motivo, consultas que lo justifican).
   3. Resultado de cambios anteriores.
   4. Indexación en Google: indexadas / sin indexar (vs. el último informe), tabla por motivo con estado en producción de cada URL (ya resuelta, esperada o problema) y la propuesta concreta para cada problema (línea de `vercel.json`, enlaces internos, canonical…), más qué motivos conviene «Validar corrección».
-  4b. URLs sin indexar (revisión URL a URL): tabla con URL, estado en Google, estado en Bing, días publicada, enlaces internos, clasificación (reciente, lista para pedir indexación, con problema, atascada) y acción; al final, la lista priorizada de URLs para que Ignacio pida indexación en Google y envíe en Bing.
+  4b. URLs sin indexar (revisión URL a URL): tabla con URL, estado en Google, estado en Bing, días publicada, enlaces internos, clasificación (reciente, lista para pedir indexación, con problema, atascada) y acción; al final, la sección «Solicitudes de indexación» con lo que el agente ha pedido en Google y enviado en Bing (sección 1e) y lo que queda pendiente.
   5. Bing Webmaster Tools: rendimiento (vs. periodo anterior), páginas y palabras clave destacadas, recomendaciones, errores del explorador de sitios, sitemap e IndexNow, cada problema con su propuesta. O «Bing sin datos: <motivo>».
   6. Pendiente: posts descartados, páginas no-blog, refrescos sugeridos, ideas de posts.
 
@@ -184,7 +203,7 @@ Al terminar: `cd "<raíz del repo>" && git worktree remove "$WT"` (si no hubo PR
 
 ### 7. Respuesta final
 
-3–6 líneas: enlace al PR (o "sin cambios"), posts tocados, lo más relevante del informe, cuántas páginas sin indexar hay y qué acciones de indexación quedan para Ignacio (en Google y en Bing).
+3–6 líneas: enlace al PR (o "sin cambios"), posts tocados, lo más relevante del informe, cuántas páginas sin indexar hay y qué URLs ha pedido indexar el agente y qué acciones de indexación quedan para Ignacio (en Google y en Bing).
 
 ## Pendiente de configurar
 
