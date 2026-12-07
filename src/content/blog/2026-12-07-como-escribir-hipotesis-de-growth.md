@@ -2,7 +2,7 @@
 slug: "como-escribir-hipotesis-de-growth"
 title: "Cómo se escribe una hipótesis de growth (y por qué casi ninguna lo es)"
 date: "2026-12-07"
-cover: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1920&q=80"
+cover: "/assets/blog/como-escribir-hipotesis-de-growth.webp"
 excerpt: "Una hipótesis de growth tiene causa, cambio, número y plazo. Si le falta una pieza, es una ocurrencia con formato de test. Cómo escribirla bien."
 keywords: "hipótesis de growth, cómo escribir una hipótesis, experimentos de growth, growth marketing, test A/B, priorizar experimentos, startups España"
 ---
