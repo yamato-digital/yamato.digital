@@ -2,7 +2,7 @@
 slug: "agencia-de-growth-no-decide-que-parar"
 title: "Tu agencia de growth no va a decidir qué parar"
 date: "2026-11-30"
-cover: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1920&q=80"
+cover: "/assets/blog/agencia-de-growth-no-decide-que-parar.webp"
 excerpt: "La mayoría de los experimentos de growth fallan. Una agencia de growth que cobra por horas o por medios no gana nada cortándolos. Qué hacer con eso."
 keywords: "agencia de growth, agencia de growth marketing, growth marketing, experimentos de growth, retainer agencia, porcentaje de medios, startups España"
 ---
