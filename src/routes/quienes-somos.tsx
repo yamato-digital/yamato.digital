@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { ParallaxImage } from "@/components/ParallaxImage";
 import { RadiografiaCta } from "@/components/RadiografiaCta";
 import { IGNACIO_PHOTO, PORTRAITS } from "@/lib/images";
 import { EXECUTION_MODEL } from "@/lib/services";
@@ -193,7 +194,7 @@ function Team() {
         <ul className="mt-20 grid gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {TEAM.map((member, i) => (
             <li key={member.name}>
-              <img
+              <ParallaxImage
                 src={member.portrait.src}
                 srcSet={member.portrait.srcSet}
                 sizes="(min-width: 1280px) 200px, (min-width: 1024px) 28vw, (min-width: 640px) 44vw, 100vw"
