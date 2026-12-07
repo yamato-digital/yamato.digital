@@ -6,7 +6,11 @@
 // Escribe `foto.depth.png` junto a cada `foto.webp` y actualiza src/lib/depth-maps.gen.json,
 // la lista que usa <ParallaxImage> para saber qué imágenes tienen mapa. Una imagen sin mapa
 // se pinta como un <img> normal: nunca se descarga el modelo en el navegador del visitante.
-// Cuando subas una portada nueva al blog, vuelve a lanzar este script y commitea el resultado.
+//
+// Antes, autoaloja las portadas externas: si un post tiene `cover: "https://..."` (Unsplash,
+// Pexels…), descarga la imagen, la guarda como public/assets/blog/<slug>.webp (1600 px) y
+// cambia el `cover:` del post a esa ruta. Así toda portada tiene mapa y se sirve desde el dominio.
+// Tras publicar un post nuevo, lanza este script y commitea todo lo que cambie.
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -17,6 +21,26 @@ const ROOT = path.resolve(import.meta.dirname, "..");
 const PUBLIC = path.join(ROOT, "public");
 const MANIFEST = path.join(ROOT, "src/lib/depth-maps.gen.json");
 const force = process.argv.includes("--force");
+const BLOG = path.join(ROOT, "src/content/blog");
+
+for (const file of readdirSync(BLOG).filter((f) => f.endsWith(".md"))) {
+  const mdPath = path.join(BLOG, file);
+  const md = await readFile(mdPath, "utf8");
+  const cover = md.match(/^cover:\s*"(https?:\/\/[^"]+)"\s*$/m)?.[1];
+  if (!cover) continue;
+  const slug =
+    md.match(/^slug:\s*"([^"]+)"/m)?.[1] ?? file.replace(/^\d{4}-\d{2}-\d{2}-|\.md$/g, "");
+  const local = `/assets/blog/${slug}.webp`;
+  const res = await fetch(cover);
+  if (!res.ok) throw new Error(`${file}: no se pudo descargar la portada (${res.status}) ${cover}`);
+  await sharp(Buffer.from(await res.arrayBuffer()))
+    .rotate()
+    .resize({ width: 1600, withoutEnlargement: true })
+    .webp({ quality: 80 })
+    .toFile(path.join(PUBLIC, local));
+  writeFileSync(mdPath, md.replace(`"${cover}"`, `"${local}"`));
+  console.log(`↓ ${file}: portada autoalojada en ${local}`);
+}
 
 // Imágenes con efecto: portadas del blog y retratos (la variante más grande de cada uno,
 // que es la que se usa como fuente del mapa; el mapa sirve para todos sus tamaños).
