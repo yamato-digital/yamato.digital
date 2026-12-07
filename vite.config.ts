@@ -6,6 +6,8 @@ import tsConfigPaths from "vite-tsconfig-paths";
 import { nitro } from "nitro/vite";
 
 export default defineConfig({
+  // img-auto-parallax carga sus modelos/wasm por URL relativa: Vite no debe pre-empaquetarlo.
+  optimizeDeps: { exclude: ["img-auto-parallax", "onnxruntime-web"] },
   plugins: [
     tsConfigPaths(),
     tailwindcss(),

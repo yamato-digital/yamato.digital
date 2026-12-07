@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { ParallaxImage } from "@/components/ParallaxImage";
 import { getAllPosts, formatDate } from "@/lib/blog";
 
 const PAGE_SIZE = 6;
@@ -81,8 +82,9 @@ function BlogPage() {
                     >
                       {post.cover ? (
                         <div className="aspect-[16/10] w-full overflow-hidden bg-hairline">
-                          <img
+                          <ParallaxImage
                             src={post.cover}
+                            parallax={i < visible}
                             alt={post.title}
                             loading="lazy"
                             decoding="async"
