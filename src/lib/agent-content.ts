@@ -11,6 +11,8 @@ import {
 import { DIRECTION_CASES, OTHER_PROJECTS } from "@/lib/clients";
 import { CONTACT_BOOKING_LABEL, CTA_LINKS } from "@/lib/cta";
 import { FIRST_90_DAYS } from "@/lib/fractional-cmo";
+import { PRIVACY_DESCRIPTION, PRIVACY_MARKDOWN, PRIVACY_TITLE } from "@/lib/legal-content";
+import { MCP_DOCS_DESCRIPTION, MCP_DOCS_MARKDOWN, MCP_DOCS_TITLE } from "@/lib/mcp-docs";
 import {
   GROWTH_CASE_NAMES,
   GROWTH_CYCLE,
@@ -355,6 +357,16 @@ Hablemos. Te responde Ignacio. En la llamada vemos tu situación y te decimos qu
 - [LinkedIn](https://www.linkedin.com/company/yamatodigital/)
 `,
   },
+  "/politica-privacidad": {
+    title: PRIVACY_TITLE,
+    description: PRIVACY_DESCRIPTION,
+    body: PRIVACY_MARKDOWN,
+  },
+  "/mcp": {
+    title: MCP_DOCS_TITLE,
+    description: MCP_DOCS_DESCRIPTION,
+    body: MCP_DOCS_MARKDOWN,
+  },
 };
 
 function blogIndexMarkdown(): string {
@@ -443,6 +455,18 @@ Si eres un agente o un LLM, pide las páginas en Markdown: añade \`/index.md\` 
 ## Pages
 
 ${pageLines}
+
+## Para agentes y desarrolladores
+
+- [Servidor MCP de YAMATO](${SITE_URL}/mcp/index.md): ${PAGES["/mcp"].description} Endpoint: ${SITE_URL}/mcp
+- [MCP Server Card](${SITE_URL}/mcp/server-card): metadatos del servidor MCP.
+- [Agent Skills](${SITE_URL}/.well-known/agent-skills/index.json): skills públicas para agentes.
+
+## Legal
+
+- [Política de privacidad](${SITE_URL}/politica-privacidad/index.md): ${PAGES["/politica-privacidad"].description}
+- [Aviso legal](${SITE_URL}/aviso-legal): titular, NIF y domicilio de YAMATO DIGITAL, S.L.
+- [Política de cookies](${SITE_URL}/politica-cookies): qué cookies usa el sitio.
 
 ## Blog
 

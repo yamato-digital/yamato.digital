@@ -1,12 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LEGAL, LegalPage, legalHead } from "@/components/LegalPage";
+import { PRIVACY_DESCRIPTION, PRIVACY_TITLE } from "@/lib/legal-content";
 
 export const Route = createFileRoute("/politica-privacidad")({
   head: () =>
     legalHead(
       "/politica-privacidad",
-      "Política de privacidad | YAMATO",
-      "Qué datos personales trata YAMATO, para qué, durante cuánto tiempo y cómo ejercer tus derechos.",
+      PRIVACY_TITLE,
+      PRIVACY_DESCRIPTION,
     ),
   component: PoliticaPrivacidadPage,
 });

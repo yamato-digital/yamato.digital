@@ -2,17 +2,9 @@ import type { ReactNode } from "react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 
-/** Datos del titular. Fuente: Notion › ¿Qué es Yamato? › Sociedad. */
-export const LEGAL = {
-  razonSocial: "YAMATO DIGITAL, S.L. (Sociedad Unipersonal)",
-  nif: "B70790803",
-  domicilio: "Calle Galileo, 7, planta 1, puerta 14, 28015 Madrid (España)",
-  registro:
-    "Registro Mercantil de Madrid, tomo 46.363, folio 70, hoja M-814331, inscripción 1.ª",
-  email: "hola@yamato.digital",
-  web: "yamato.digital",
-  actualizado: "17 de noviembre de 2026",
-} as const;
+import { LEGAL } from "@/lib/legal";
+
+export { LEGAL };
 
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   return (
