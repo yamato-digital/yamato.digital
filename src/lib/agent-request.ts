@@ -95,6 +95,26 @@ function markdownForPath(pathname: string, origin: string): Response | null {
 }
 
 /**
+ * Cuerpo del 404 para agentes que piden Markdown: explica el error y les da por
+ * dónde seguir (llms.txt, sitemap, portada) en vez de un "Not found" a secas.
+ */
+export function notFoundMarkdown(pathname: string): string {
+  // La ruta va entre backticks: se quitan los que traiga para no romper el Markdown.
+  const shown = pathname.replace(/`/g, "").slice(0, 200);
+  return `# 404: página no encontrada
+
+La URL \`${shown}\` no existe en yamato.digital. Puede que se haya movido o que nunca existiera.
+
+Por dónde seguir:
+
+- [llms.txt](${SITE_URL}/llms.txt): índice del sitio para agentes, con todas las páginas en Markdown.
+- [Sitemap](${SITE_URL}/sitemap.xml): todas las URLs públicas.
+- [Portada](${SITE_URL}/index.md): qué es YAMATO, en Markdown.
+- [Contacto](${SITE_URL}/contacto/index.md): si buscabas algo concreto, escríbenos a hola@yamato.digital.
+`;
+}
+
+/**
  * Serve agent-facing documents before SSR.
  * Also returns a clean 404 for unknown /.well-known/* so Accept: application/json
  * does not fall through the HTML renderer and 500.
@@ -116,9 +136,16 @@ export function handleAgentRequest(request: Request): Response | null {
   if (isMarkdownPath || prefersMarkdown(request)) {
     const md = markdownForPath(pathname, url.origin);
     if (md) return md;
-    return new Response("Not found\n", {
+    const body = notFoundMarkdown(pathname);
+    return new Response(request.method === "HEAD" ? null : body, {
       status: 404,
-      headers: { "Content-Type": MARKDOWN_TYPE, Vary: "Accept" },
+      headers: {
+        "Content-Type": MARKDOWN_TYPE,
+        "Cache-Control": "no-store",
+        "x-markdown-tokens": tokenCount(body),
+        Link: `</llms.txt>; rel="describedby"; type="text/plain", </sitemap.xml>; rel="sitemap"`,
+        Vary: "Accept",
+      },
     });
   }
 
