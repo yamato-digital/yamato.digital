@@ -6,10 +6,11 @@ import { MCP_TOOL_DEFS } from "@/lib/mcp-tools";
 const SITE_URL = "https://yamato.digital";
 const MCP_URL = `${SITE_URL}/mcp`;
 
-export const MCP_DOCS_TITLE = "Servidor MCP de YAMATO | YAMATO";
+// Title ≤ 55 caracteres antes de « | YAMATO» y description de 140–155 (criterios del agente SEO).
+export const MCP_DOCS_TITLE = "Servidor MCP para agentes de IA | YAMATO";
 export const MCP_DOCS_H1 = "Servidor MCP de YAMATO";
 export const MCP_DOCS_DESCRIPTION =
-  "Servidor MCP público y de solo lectura de YAMATO, Fractional CMO: servicios, precio orientativo, blog y cómo reservar una llamada desde Claude, ChatGPT o cualquier cliente MCP.";
+  "Conecta Claude, ChatGPT o cualquier cliente MCP a YAMATO: servicios, precio orientativo, blog y cómo reservar una llamada. Público y de solo lectura.";
 
 function toolLine(t: (typeof MCP_TOOL_DEFS)[number]): string {
   const props = (t.inputSchema.properties ?? {}) as Record<string, { description?: string }>;

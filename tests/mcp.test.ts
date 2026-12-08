@@ -8,18 +8,22 @@ const get = (accept?: string) =>
   new Request(URL_MCP, { headers: accept ? { Accept: accept } : {} });
 
 describe("GET /mcp", () => {
-  it.each(["text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "text/markdown"])(
-    "con Accept %s deja pasar la petición hacia la documentación",
-    async (accept) => {
-      expect(await handleMcpRequest(get(accept))).toBeNull();
-    },
-  );
-
+  // Navegadores, agentes y crawlers (Googlebot manda HTML; Bingbot y AhrefsSiteAudit,
+  // */*): /mcp está en el sitemap y tiene que dar la página.
   it.each([
-    undefined,
+    "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "text/markdown",
     "*/*",
+    undefined,
+  ])("con Accept %s deja pasar la petición hacia la documentación", async (accept) => {
+    expect(await handleMcpRequest(get(accept))).toBeNull();
+  });
+
+  // Clientes MCP: stream SSE o solo JSON.
+  it.each([
     "application/json",
     "text/event-stream",
+    "application/json, text/event-stream",
     "text/html, text/event-stream",
   ])("con Accept %s sigue devolviendo 405 con Vary: Accept", async (accept) => {
     const res = await handleMcpRequest(get(accept));
@@ -62,5 +66,15 @@ describe("documentación MCP en Markdown", () => {
     expect(body).toContain("# Servidor MCP de YAMATO");
     expect(body).toContain("`https://yamato.digital/mcp`");
     for (const t of MCP_TOOL_DEFS) expect(body).toContain(`\`${t.name}\``);
+  });
+});
+
+describe("SEO de la página /mcp", () => {
+  it("title y description dentro de los límites del agente SEO", async () => {
+    const { MCP_DOCS_TITLE, MCP_DOCS_DESCRIPTION } = await import("@/lib/mcp-docs");
+    expect(MCP_DOCS_TITLE.endsWith(" | YAMATO")).toBe(true);
+    expect(MCP_DOCS_TITLE.replace(" | YAMATO", "").length).toBeLessThanOrEqual(55);
+    expect(MCP_DOCS_DESCRIPTION.length).toBeGreaterThanOrEqual(140);
+    expect(MCP_DOCS_DESCRIPTION.length).toBeLessThanOrEqual(155);
   });
 });

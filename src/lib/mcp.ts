@@ -436,9 +436,15 @@ export async function handleMcpRequest(request: Request): Promise<Response | nul
   });
 }
 
-/** GET /mcp pide la documentación si acepta HTML o Markdown y no abre un stream SSE. */
+/**
+ * GET /mcp da la documentación salvo a un cliente MCP: el que abre el stream SSE
+ * (Accept: text/event-stream) o el que solo acepta JSON. /mcp está en el sitemap,
+ * así que un crawler que pide Accept: * / * (Bingbot, AhrefsSiteAudit) o sin Accept
+ * tiene que recibir la página, no un 405.
+ */
 export function wantsDocs(request: Request): boolean {
   const accept = (request.headers.get("accept") ?? "").toLowerCase();
   if (accept.includes("text/event-stream")) return false;
-  return accept.includes("text/html") || accept.includes("text/markdown");
+  if (!accept.trim()) return true;
+  return accept.includes("text/html") || accept.includes("text/markdown") || accept.includes("*/*");
 }
