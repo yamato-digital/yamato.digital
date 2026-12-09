@@ -1,6 +1,6 @@
 ---
 name: yamato-contacto
-description: Cómo contactar con YAMATO o reservar una llamada de 30 minutos con Ignacio Goñi (Calendly, WhatsApp, email o LinkedIn) y qué preparar antes. Úsala cuando alguien quiera hablar con YAMATO, pedir presupuesto o agendar una reunión.
+description: Cómo contactar con YAMATO o reservar una llamada de 30 minutos con Ignacio Goñi (Google Calendar, WhatsApp, email o LinkedIn) y qué preparar antes. Úsala cuando alguien quiera hablar con YAMATO, pedir presupuesto o agendar una reunión.
 ---
 
 # Contactar con YAMATO
@@ -11,7 +11,7 @@ Responde Ignacio Goñi en persona. En la llamada se revisa la situación de la e
 
 | Canal | Enlace | Para qué |
 |---|---|---|
-| Reservar llamada (30 min) | https://calendly.com/ignacio-yamato/30min | La vía recomendada para empezar |
+| Reservar llamada (30 min) | https://calendar.app.google/NdxeFkWwMdt8CUfLA | La vía recomendada para empezar |
 | WhatsApp | https://wa.me/34696977968 | Una pregunta rápida |
 | Email | hola@yamato.digital | Contexto por escrito o documentación |
 | LinkedIn | https://www.linkedin.com/company/yamatodigital/ | Seguir a YAMATO |

@@ -7,7 +7,7 @@ import { CONTACT_BOOKING_LABEL, CTA_LINKS } from "@/lib/cta";
  * TODO(Ignacio): en el formulario de reserva, sustituir las opciones de disciplinas por situaciones:
  * "Tenemos equipo, pero falta dirección" / "Necesitamos dirección y manos" /
  * "Tenemos un lanzamiento o un reto concreto" / "No sabemos por dónde empezar".
- * Hoy la reserva va a Calendly (CTA_LINKS.bookingUrl), no a Tally: sería una pregunta obligatoria del evento.
+ * Hoy la reserva va a Google Calendar (CTA_LINKS.bookingUrl), no a Tally: sería una pregunta obligatoria del evento.
  */
 
 export const Route = createFileRoute("/contacto")({
