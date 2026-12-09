@@ -63,7 +63,7 @@ function PoliticaPrivacidadPage() {
               <td>Tu consentimiento al escribirnos y la aplicación de medidas precontractuales</td>
             </tr>
             <tr>
-              <td>Reserva de llamada (Calendly)</td>
+              <td>Reserva de llamada (Google Calendar)</td>
               <td>Nombre, email, empresa y la información que añadas al reservar</td>
               <td>Gestionar la reunión y preparar la propuesta</td>
               <td>Medidas precontractuales a petición tuya (art. 6.1.b RGPD)</td>
@@ -122,11 +122,8 @@ function PoliticaPrivacidadPage() {
           <strong>Vercel Inc.</strong>: alojamiento del sitio web y analítica sin cookies (EE. UU.).
         </li>
         <li>
-          <strong>Google LLC</strong>: Google Tag Manager, analítica web y correo electrónico
-          (EE. UU.).
-        </li>
-        <li>
-          <strong>Calendly LLC</strong>: reserva de reuniones (EE. UU.).
+          <strong>Google LLC</strong>: Google Tag Manager, analítica web, correo electrónico y
+          reserva de reuniones con Google Calendar (EE. UU.).
         </li>
         <li>
           <strong>Tally BV</strong>: formularios (Bélgica, UE).
