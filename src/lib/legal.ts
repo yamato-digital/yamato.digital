@@ -13,5 +13,5 @@ export const LEGAL = {
   registro: "Registro Mercantil de Madrid, tomo 46.363, folio 70, hoja M-814331, inscripción 1.ª",
   email: "hola@yamato.digital",
   web: "yamato.digital",
-  actualizado: "17 de noviembre de 2026",
+  actualizado: "9 de diciembre de 2026",
 } as const;

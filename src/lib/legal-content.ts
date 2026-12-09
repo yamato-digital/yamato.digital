@@ -30,7 +30,7 @@ Este sitio web no tiene formularios propios ni área de usuario. Solo tratamos l
 | Canal | Datos | Finalidad | Base legal |
 | --- | --- | --- | --- |
 | Email y WhatsApp | Nombre, email o teléfono y el contenido de tu mensaje | Responder a tu consulta | Tu consentimiento al escribirnos y la aplicación de medidas precontractuales |
-| Reserva de llamada (Calendly) | Nombre, email, empresa y la información que añadas al reservar | Gestionar la reunión y preparar la propuesta | Medidas precontractuales a petición tuya (art. 6.1.b RGPD) |
+| Reserva de llamada (Google Calendar) | Nombre, email, empresa y la información que añadas al reservar | Gestionar la reunión y preparar la propuesta | Medidas precontractuales a petición tuya (art. 6.1.b RGPD) |
 | Formulario de partners (Tally) | Nombre, email, perfil profesional y los datos que indiques | Valorar tu incorporación a la red de colaboradores | Medidas precontractuales a petición tuya (art. 6.1.b RGPD) |
 | Clientes y proveedores | Datos de contacto y de facturación | Prestar el servicio, facturar y cumplir obligaciones fiscales y contables | Ejecución del contrato y obligación legal (art. 6.1.b y 6.1.c RGPD) |
 | Navegación por el sitio web | Datos de uso y del dispositivo recogidos mediante cookies analíticas | Medir y mejorar el sitio web | Tu consentimiento (art. 6.1.a RGPD), que puedes retirar cuando quieras |
@@ -48,8 +48,7 @@ No tomamos decisiones automatizadas ni elaboramos perfiles con efectos jurídico
 No vendemos ni cedemos tus datos a terceros, salvo obligación legal (por ejemplo, a la Agencia Tributaria). Sí trabajamos con proveedores que tratan datos por cuenta nuestra (encargados del tratamiento), con contratos que garantizan su protección:
 
 - **Vercel Inc.**: alojamiento del sitio web y analítica sin cookies (EE. UU.).
-- **Google LLC**: Google Tag Manager, analítica web y correo electrónico (EE. UU.).
-- **Calendly LLC**: reserva de reuniones (EE. UU.).
+- **Google LLC**: Google Tag Manager, analítica web, correo electrónico y reserva de reuniones con Google Calendar (EE. UU.).
 - **Tally BV**: formularios (Bélgica, UE).
 - **Usercentrics A/S (Cookiebot)**: gestión del consentimiento de cookies (Dinamarca, UE).
 - **WhatsApp Ireland Ltd. (Meta)**: mensajería, si eliges este canal.
