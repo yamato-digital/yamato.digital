@@ -25,7 +25,7 @@ Agente de flujo con aprobación humana: **propone en un PR, nunca publica**. Tod
 
 ### 1. Datos de Search Console (Claude in Chrome)
 
-Usa Claude in Chrome (lee antes la skill `chrome-browser`). Ignacio ya tiene la sesión de Google iniciada en su Chrome. Si Chrome no está conectado o Search Console pide iniciar sesión, **para** y dilo; no inventes datos.
+Usa Claude in Chrome (lee antes la skill `chrome-browser`) en el navegador **Helium**, que la extensión lista como «IGG». Ahí están las sesiones de Search Console, Bing y Ahrefs; en Chrome, Bing y Ahrefs no tienen sesión (comprobado el 15/12/2026). Antes de abrir nada, llama a `list_connected_browsers` y, si el navegador en uso no es «IGG», selecciónalo con `select_browser`. Si «IGG» no está conectado o Search Console pide iniciar sesión, **para** y dilo; no inventes datos.
 
 Propiedad: `sc-domain:yamato.digital`. Search Console va ~3 días por detrás, así que usa dos ventanas de 28 días terminando hace 3 días (fechas `AAAAMMDD`):
 
@@ -77,7 +77,7 @@ Clasifica cada URL:
 
 ### 1c. Bing Webmaster Tools (Claude in Chrome)
 
-Bing alimenta también a ChatGPT Search, Copilot y DuckDuckGo, así que se revisa cada semana con la misma regla de solo lectura. Usa la sesión de Ignacio en Chrome. Si Bing pide iniciar sesión, el sitio no aparece o no está verificado, **no pares el ciclo**: anótalo en el informe («Bing sin datos: <motivo>») y sigue con el resto.
+Bing alimenta también a ChatGPT Search, Copilot y DuckDuckGo, así que se revisa cada semana con la misma regla de solo lectura. Usa la sesión de Ignacio en Helium (sección 1). Si Bing pide iniciar sesión, el sitio no aparece o no está verificado, **no pares el ciclo**: anótalo en el informe («Bing sin datos: <motivo>») y sigue con el resto.
 
 Entrada: `https://www.bing.com/webmasters/home?siteUrl=https://yamato.digital/` (si el sitio está dado de alta como dominio o con otra URL, elígelo en el selector de sitios). Si alguna URL directa no carga, entra desde el menú lateral. Cuando confirmes las URLs que funcionan, déjalas anotadas en esta sección en el mismo PR (como se hizo con Search Console).
 
@@ -125,7 +125,7 @@ La única acción de escritura permitida en Search Console y en Bing. Solo para 
 
 ### 1f. Ahrefs Site Audit (Claude in Chrome)
 
-Ahrefs rastrea la web una vez por semana (los martes; proyecto «Yamato», id `10491208`) y, tras cada rastreo con novedades, manda un email desde `sa@ahrefs.com` a Ignacio. La API de Ahrefs no sirve (plan Free, 0 unidades; Site Audit devuelve «Insufficient plan»), así que se usan dos fuentes: el último email (Gmail) para saber qué ha cambiado y la web, con la sesión de Ignacio en Chrome, para los recuentos completos y las URLs afectadas. Si no hay email de la última semana, la web basta: lee Ahrefs igualmente cada semana. Si Ahrefs pide iniciar sesión o no carga, anótalo en el informe («Ahrefs sin datos: <motivo>») y sigue con el resto del ciclo.
+Ahrefs rastrea la web una vez por semana (los martes; proyecto «Yamato», id `10491208`) y, tras cada rastreo con novedades, manda un email desde `sa@ahrefs.com` a Ignacio. La API de Ahrefs no sirve (plan Free, 0 unidades; Site Audit devuelve «Insufficient plan»), así que se usan dos fuentes: el último email (Gmail) para saber qué ha cambiado y la web, con la sesión de Ignacio en Helium (sección 1), para los recuentos completos y las URLs afectadas. Si no hay email de la última semana, la web basta: lee Ahrefs igualmente cada semana. Si Ahrefs pide iniciar sesión o no carga, anótalo en el informe («Ahrefs sin datos: <motivo>») y sigue con el resto del ciclo.
 
 URLs y manías comprobadas (30/11/2026):
 
