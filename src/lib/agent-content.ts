@@ -100,7 +100,7 @@ Más detalle: [Servicios](${SITE_URL}/servicios/index.md) · [Fractional CMO](${
 `,
   },
   "/servicios": {
-    title: "Servicios | YAMATO",
+    title: "Servicios de Fractional CMO: estrategia a ejecución | YAMATO",
     description: "Seis cosas. Bien hechas. Estrategia, mentoría, Go-to-Market, Growth marketing, IA aplicada y ejecución.",
     body: `# Servicios | YAMATO
 
@@ -130,7 +130,7 @@ ${SERVICE_LEVERS.map(
 `,
   },
   "/fractional-cmo": {
-    title: "Fractional CMO en España: dirección de marketing externa | YAMATO",
+    title: "Fractional CMO en España: dirección externa | YAMATO",
     description:
       "Qué es un Fractional CMO, cuánto cuesta en España y cuándo compensa frente a un CMO en plantilla o una agencia.",
     body: `# Fractional CMO. Dirección de marketing sin contratar a un CMO.
@@ -300,7 +300,7 @@ Debajo, una red de más de 50 colaboradores senior (SEO, CRM, contenido, datos, 
 `,
   },
   "/clientes": {
-    title: "Clientes | YAMATO",
+    title: "Clientes y casos: Apodemia, 1forAll, Contasimple | YAMATO",
     description: "Empresas con las que hemos trabajado. Estrategia, dirección y ejecución de marketing.",
     body: `# Clientes | YAMATO
 
@@ -321,7 +321,7 @@ ${OTHER_PROJECTS.map((p) => `- **${p.name}** — ${p.line}`).join("\n")}
 `,
   },
   "/partners": {
-    title: "Partners | YAMATO",
+    title: "Programa de partners: cobra por presentar clientes | YAMATO",
     description: "Presenta clientes y cobra el 15% de la primera mensualidad. Sin pipeline, sin reuniones.",
     body: `# Partners | YAMATO
 
