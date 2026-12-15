@@ -6,13 +6,13 @@ import { DIRECTION_CASES, OTHER_PROJECTS } from "@/lib/clients";
 export const Route = createFileRoute("/clientes")({
   head: () => ({
     meta: [
-      { title: "Clientes | YAMATO" },
+      { title: "Clientes y casos: Apodemia, 1forAll, Contasimple | YAMATO" },
       {
         name: "description",
         content:
           "Apodemia, 1forAll, Contasimple y otras empresas que han puesto su dirección de marketing en manos de YAMATO. Qué hicimos y qué movió en su negocio.",
       },
-      { property: "og:title", content: "Clientes | YAMATO" },
+      { property: "og:title", content: "Clientes y casos: Apodemia, 1forAll, Contasimple | YAMATO" },
       {
         property: "og:description",
         content:
