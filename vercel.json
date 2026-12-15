@@ -14,6 +14,10 @@
     { "source": "/que-hacemos", "destination": "/servicios", "permanent": true },
     { "source": "/que-hacemos/", "destination": "/servicios", "permanent": true },
     { "source": "/equipo", "destination": "/quienes-somos", "permanent": true },
+    { "source": "/about", "destination": "/quienes-somos", "permanent": true },
+    { "source": "/contact", "destination": "/contacto", "permanent": true },
+    { "source": "/privacy", "destination": "/politica-privacidad", "permanent": true },
+    { "source": "/privacy-policy", "destination": "/politica-privacidad", "permanent": true },
     { "source": "/yamafesto", "destination": "/quienes-somos", "permanent": true },
     { "source": "/2551a0478c02805f88f2ec4b00cd1729", "destination": "/", "permanent": true },
     { "source": "/24d1a0478c0280adb34cc5c33b715d18", "destination": "/", "permanent": true }

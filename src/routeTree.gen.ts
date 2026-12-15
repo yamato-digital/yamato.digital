@@ -15,6 +15,7 @@ import { Route as ClientesRouteImport } from './routes/clientes'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as FractionalCmoRouteImport } from './routes/fractional-cmo'
 import { Route as GrowthMarketingRouteImport } from './routes/growth-marketing'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PoliticaCookiesRouteImport } from './routes/politica-cookies'
 import { Route as PoliticaPrivacidadRouteImport } from './routes/politica-privacidad'
@@ -52,6 +53,11 @@ const FractionalCmoRoute = FractionalCmoRouteImport.update({
 const GrowthMarketingRoute = GrowthMarketingRouteImport.update({
   id: '/growth-marketing',
   path: '/growth-marketing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnersRoute = PartnersRouteImport.update({
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/contacto': typeof ContactoRoute
   '/fractional-cmo': typeof FractionalCmoRoute
   '/growth-marketing': typeof GrowthMarketingRoute
+  '/mcp': typeof McpRoute
   '/partners': typeof PartnersRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-privacidad': typeof PoliticaPrivacidadRoute
@@ -118,6 +125,7 @@ export interface FileRoutesByTo {
   '/contacto': typeof ContactoRoute
   '/fractional-cmo': typeof FractionalCmoRoute
   '/growth-marketing': typeof GrowthMarketingRoute
+  '/mcp': typeof McpRoute
   '/partners': typeof PartnersRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-privacidad': typeof PoliticaPrivacidadRoute
@@ -135,6 +143,7 @@ export interface FileRoutesById {
   '/contacto': typeof ContactoRoute
   '/fractional-cmo': typeof FractionalCmoRoute
   '/growth-marketing': typeof GrowthMarketingRoute
+  '/mcp': typeof McpRoute
   '/partners': typeof PartnersRoute
   '/politica-cookies': typeof PoliticaCookiesRoute
   '/politica-privacidad': typeof PoliticaPrivacidadRoute
@@ -153,6 +162,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/fractional-cmo'
     | '/growth-marketing'
+    | '/mcp'
     | '/partners'
     | '/politica-cookies'
     | '/politica-privacidad'
@@ -169,6 +179,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/fractional-cmo'
     | '/growth-marketing'
+    | '/mcp'
     | '/partners'
     | '/politica-cookies'
     | '/politica-privacidad'
@@ -185,6 +196,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/fractional-cmo'
     | '/growth-marketing'
+    | '/mcp'
     | '/partners'
     | '/politica-cookies'
     | '/politica-privacidad'
@@ -202,6 +214,7 @@ export interface RootRouteChildren {
   ContactoRoute: typeof ContactoRoute
   FractionalCmoRoute: typeof FractionalCmoRoute
   GrowthMarketingRoute: typeof GrowthMarketingRoute
+  McpRoute: typeof McpRoute
   PartnersRoute: typeof PartnersRoute
   PoliticaCookiesRoute: typeof PoliticaCookiesRoute
   PoliticaPrivacidadRoute: typeof PoliticaPrivacidadRoute
@@ -254,6 +267,13 @@ declare module '@tanstack/react-router' {
       path: '/growth-marketing'
       fullPath: '/growth-marketing'
       preLoaderRoute: typeof GrowthMarketingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partners': {
@@ -322,6 +342,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactoRoute: ContactoRoute,
   FractionalCmoRoute: FractionalCmoRoute,
   GrowthMarketingRoute: GrowthMarketingRoute,
+  McpRoute: McpRoute,
   PartnersRoute: PartnersRoute,
   PoliticaCookiesRoute: PoliticaCookiesRoute,
   PoliticaPrivacidadRoute: PoliticaPrivacidadRoute,

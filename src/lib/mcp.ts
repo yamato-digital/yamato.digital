@@ -384,7 +384,10 @@ async function handlePost(request: Request): Promise<Response> {
   }
 }
 
-/** Atiende /mcp, la Server Card y el AI Catalog. Devuelve null si la ruta no es suya. */
+/**
+ * Atiende /mcp, la Server Card y el AI Catalog. Devuelve null si la ruta no es suya
+ * o si es un GET de la documentación (HTML o Markdown).
+ */
 export async function handleMcpRequest(request: Request): Promise<Response | null> {
   const { pathname } = new URL(request.url);
   const method = request.method;
@@ -415,9 +418,33 @@ export async function handleMcpRequest(request: Request): Promise<Response | nul
 
   if (method === "OPTIONS") return new Response(null, { status: 204, headers: CORS });
   if (method === "POST") return handlePost(request);
+  // Un navegador o un agente que pide la página (HTML o Markdown) recibe la
+  // documentación: sigue hacia el SSR (src/routes/mcp.tsx) o hacia la versión
+  // Markdown (agent-request.ts). Un cliente MCP que abre el stream SSE sigue
+  // recibiendo 405, como pide Streamable HTTP para un servidor sin estado.
+  if (isGetLike && wantsDocs(request)) return null;
   // Sin stream SSE ni sesiones: GET y DELETE no aplican en un servidor sin estado.
   return new Response("Este servidor MCP solo acepta POST (Streamable HTTP, sin estado).\n", {
     status: 405,
-    headers: { ...CORS, Allow: "POST, OPTIONS", "Content-Type": "text/plain; charset=utf-8" },
+    headers: {
+      ...CORS,
+      Allow: "POST, OPTIONS",
+      "Content-Type": "text/plain; charset=utf-8",
+      // La misma URL da docs o 405 según Accept: la caché no debe mezclarlos.
+      Vary: "Accept",
+    },
   });
+}
+
+/**
+ * GET /mcp da la documentación salvo a un cliente MCP: el que abre el stream SSE
+ * (Accept: text/event-stream) o el que solo acepta JSON. /mcp está en el sitemap,
+ * así que un crawler que pide Accept: * / * (Bingbot, AhrefsSiteAudit) o sin Accept
+ * tiene que recibir la página, no un 405.
+ */
+export function wantsDocs(request: Request): boolean {
+  const accept = (request.headers.get("accept") ?? "").toLowerCase();
+  if (accept.includes("text/event-stream")) return false;
+  if (!accept.trim()) return true;
+  return accept.includes("text/html") || accept.includes("text/markdown") || accept.includes("*/*");
 }

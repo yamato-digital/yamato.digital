@@ -1,5 +1,5 @@
 export const CTA_LINKS = {
-  bookingUrl: "https://calendly.com/ignacio-yamato/30min",
+  bookingUrl: "https://calendar.app.google/NdxeFkWwMdt8CUfLA",
   /** "calendar" si bookingUrl abre una agenda; "form" si abre un formulario (Tally, etc.). Cambia los textos. */
   bookingType: "calendar" as "calendar" | "form",
   whatsappUrl: "https://wa.me/34696977968",

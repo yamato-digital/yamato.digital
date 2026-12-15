@@ -28,6 +28,7 @@ const footerSections = [
       { label: "Aviso legal", to: "/aviso-legal" },
       { label: "Política de privacidad", to: "/politica-privacidad" },
       { label: "Política de cookies", to: "/politica-cookies" },
+      { label: "Servidor MCP", to: "/mcp" },
     ],
   },
 ] as const;

@@ -16,6 +16,7 @@ import { Footer } from "@/components/Footer";
 import { DevViewportSwitch } from "@/components/DevViewportSwitch";
 import { WebMcp } from "@/components/WebMcp";
 import { Analytics } from "@vercel/analytics/react";
+import { buildOrganizationJsonLd } from "@/lib/organization-schema";
 
 function NotFoundComponent() {
   useEffect(() => {
@@ -121,6 +122,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
       { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon.png" },
       { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "privacy-policy", href: "/politica-privacidad" },
+      { rel: "terms-of-service", href: "/aviso-legal" },
       // Fuentes alojadas en public/fonts; se precargan para que estén listas antes del primer pintado.
       { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/fraunces-latin-opsz-normal.woff2", crossOrigin: "anonymous" },
       { rel: "preload", as: "font", type: "font/woff2", href: "/fonts/inter-latin-wght-normal.woff2", crossOrigin: "anonymous" },
@@ -129,28 +132,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "Organization",
-              "name": "YAMATO",
-              "alternateName": ["YAMATO Digital", "Yamato Consultora de Marketing"],
-              "url": SITE_URL,
-              "description": "Fractional CMO independiente en Madrid. Dirección de marketing a tiempo parcial para startups y corporaciones.",
-              "contactPoint": { "@type": "ContactPoint", "email": "hola@yamato.digital" },
-            },
-            {
-              "@type": "WebSite",
-              "name": "YAMATO",
-              "alternateName": ["YAMATO Digital", "Yamato Consultora de Marketing"],
-              "url": SITE_URL,
-              "inLanguage": "es",
-              "publisher": { "@type": "Organization", "name": "YAMATO", "url": SITE_URL },
-            },
-
-          ],
-        }),
+        children: JSON.stringify(buildOrganizationJsonLd()),
       },
     ],
   }),

@@ -77,7 +77,7 @@ function AvisoLegalPage() {
 
       <h2>5. Enlaces a otros sitios</h2>
       <p>
-        El sitio web incluye enlaces a sitios de terceros (por ejemplo, Calendly, Tally,
+        El sitio web incluye enlaces a sitios de terceros (por ejemplo, Google Calendar, Tally,
         WhatsApp, LinkedIn o Instagram). YAMATO no controla esos sitios y no es responsable de sus
         contenidos ni de sus políticas de privacidad.
       </p>

@@ -2,7 +2,7 @@
 slug: "plan-de-marketing-2027-una-pagina"
 title: "Tu plan de marketing 2027 cabe en una página"
 date: "2026-11-23"
-cover: "https://images.pexels.com/photos/8250976/pexels-photo-8250976.jpeg?auto=compress&cs=tinysrgb&w=1920"
+cover: "/assets/blog/plan-de-marketing-2027-una-pagina.webp"
 excerpt: "Un plan de marketing de 40 diapositivas no es un plan: es un inventario. Las seis decisiones que tu plan 2027 tiene que tomar, en una sola página."
 keywords: "plan de marketing 2027, plan de marketing en una página, presupuesto de marketing 2027, estrategia de marketing startups, Fractional CMO, dirección de marketing, planificación marketing"
 ---

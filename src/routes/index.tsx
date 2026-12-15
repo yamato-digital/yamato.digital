@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
+import { ParallaxImage } from "@/components/ParallaxImage";
 import { RadiografiaCta } from "@/components/RadiografiaCta";
 import { HOME_SERVICE_LEVERS, HOME_SERVICES_INTRO, HOME_SERVICES_TITLE, SERVICE_MODES } from "@/lib/services";
 import { IGNACIO_PHOTO } from "@/lib/images";
@@ -273,7 +274,7 @@ function Signature() {
     <section className="px-6 py-28 sm:px-10 lg:px-20 xl:px-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-12">
         <Reveal className="md:col-span-4">
-          <img
+          <ParallaxImage
             src={IGNACIO_PHOTO.src}
             srcSet={IGNACIO_PHOTO.srcSet}
             sizes="(min-width: 768px) 360px, 280px"
