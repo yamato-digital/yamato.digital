@@ -1,9 +1,10 @@
 ---
 slug: "tu-marketing-no-funciona"
-title: "Tu marketing no funciona y no es culpa de tu agencia (bueno, un poco sí)"
+title: "Por qué tu marketing digital no funciona: nadie decide"
 date: "2026-02-23"
 cover: "/assets/blog/tu-marketing-no-funciona-y-no-es-culpa-de-tu-agencia-bueno-un-poco-si.webp"
-excerpt: "Gastas en Google Ads pero no tienes ni idea de si funciona. Publicas en redes como si fuera una obligación moral y nadie interactúa. Tu web tiene tres años y parece de diez. No sal…"
+excerpt: "Gastas en Ads, publicas en redes y la web no convierte. Si tu marketing digital no da resultados, el canal no es el problema: nadie lo está dirigiendo."
+keywords: "por qué mi marketing digital no funciona, marketing digital no da resultados, cómo saber si mi marketing funciona, dirección de marketing, Fractional CMO"
 ---
 
 Gastas en Google Ads pero no tienes ni idea de si funciona. Publicas en redes como si fuera una obligación moral y nadie interactúa. Tu web tiene tres años y parece de diez. No sales en Google. No sales en ChatGPT. No sales, en general.

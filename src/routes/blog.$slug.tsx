@@ -29,6 +29,7 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "og:url", content: url },
         ...(cover ? [{ property: "og:image", content: cover }] : []),
         { property: "article:published_time", content: post.date },
+        { property: "article:modified_time", content: post.updated ?? post.date },
       ],
       links: [{ rel: "canonical", href: url }],
       scripts: [
@@ -40,6 +41,7 @@ export const Route = createFileRoute("/blog/$slug")({
             headline: post.title,
             description: post.excerpt,
             datePublished: post.date,
+            dateModified: post.updated ?? post.date,
             image: cover,
             author: { "@type": "Organization", name: "YAMATO" },
             publisher: { "@type": "Organization", name: "YAMATO" },
@@ -83,7 +85,7 @@ function BlogPostPage() {
             ← Blog
           </Link>
           <div className="mt-8 text-xs uppercase tracking-[0.14em] text-muted-ink">
-            {formatDate(post.date)} · {post.readingMinutes} min
+            <time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min
           </div>
           <h1 className="mt-4 font-serif text-[clamp(2rem,5vw,3.75rem)] leading-[1.05] tracking-[-0.01em]">
             {post.title}

@@ -8,7 +8,7 @@ const SITE_URL = "https://yamato.digital";
 
 export const PRIVACY_TITLE = "Política de privacidad | YAMATO";
 export const PRIVACY_DESCRIPTION =
-  "Qué datos personales trata YAMATO, para qué, durante cuánto tiempo y cómo ejercer tus derechos.";
+  "Qué datos personales trata YAMATO cuando usas yamato.digital o reservas una llamada, para qué, cuánto tiempo los guarda y cómo ejercer tus derechos.";
 
 export const PRIVACY_MARKDOWN = `# Política de privacidad
 

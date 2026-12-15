@@ -10,17 +10,17 @@ const PAGE_SIZE = 6;
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "Blog | YAMATO" },
+      { title: "Blog de marketing y dirección | YAMATO" },
       {
         name: "description",
         content:
-          "Ideas, opiniones y notas sobre marketing, dirección, IA aplicada y ejecución. Publicado semanalmente.",
+          "Marketing, dirección, IA aplicada y crecimiento, escrito por un Fractional CMO. Sin listas de diez trucos: una tesis por post y una consecuencia práctica.",
       },
-      { property: "og:title", content: "Blog | YAMATO" },
+      { property: "og:title", content: "Blog de marketing y dirección | YAMATO" },
       {
         property: "og:description",
         content:
-          "Ideas, opiniones y notas sobre marketing, dirección, IA aplicada y ejecución.",
+          "Marketing, dirección, IA aplicada y crecimiento, escrito por un Fractional CMO. Sin listas de diez trucos: una tesis por post y una consecuencia práctica.",
       },
       { property: "og:url", content: "https://yamato.digital/blog" },
     ],
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/blog/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "Blog",
-          name: "Blog | YAMATO",
+          name: "Blog de marketing y dirección | YAMATO",
           url: "https://yamato.digital/blog",
           inLanguage: "es",
         }),

@@ -1,9 +1,9 @@
 ---
 slug: "tiktok-shop-espana-200-millones-marca"
-title: "TikTok Shop ya factura 200 millones en España. ¿Debes abrirte una cuenta?"
+title: "TikTok Shop ya factura 200 M€ en España. ¿Te compensa?"
 date: "2026-06-08"
 cover: "/assets/blog/tiktok-shop-ya-factura-200-millones-en-espana-debes-abrirte-una-cuenta.webp"
-excerpt: "En diciembre de 2024, TikTok lanzó TikTok Shop en España. Año y medio después, la plataforma factura 200 millones de euros al año, tiene 21.000 vendedores activos y es el retailer…"
+excerpt: "TikTok Shop factura 200 millones al año en España y suma 21.000 vendedores. Antes de abrir tienda, mira si te compensa a ti y no solo al algoritmo."
 ---
 
 En diciembre de 2024, TikTok lanzó TikTok Shop en España. Año y medio después, la plataforma factura 200 millones de euros al año, tiene 21.000 vendedores activos y es el retailer online número 16 del país. Por delante de marcas que llevan dos décadas vendiendo por internet.

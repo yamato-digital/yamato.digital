@@ -1,9 +1,9 @@
 ---
 slug: "marketing-en-chatgpt"
-title: "Marketing en ChatGPT: el nuevo canal que tu marca no puede ignorar"
+title: "Marketing en ChatGPT: el canal que no puedes ignorar"
 date: "2026-04-06"
 cover: "/assets/blog/marketing-en-chatgpt-el-nuevo-canal-que-tu-marca-no-puede-ignorar.webp"
-excerpt: "Llevas años optimizando campañas en Google Ads. Ajustando audiencias en Meta. Probando creatividades en TikTok. Y de repente, el canal más importante del marketing digital en 2026…"
+excerpt: "ChatGPT ya tiene anuncios: salen dentro de las respuestas de la IA y el usuario puede preguntarles. Qué cambia para tu marca y cuándo te conviene entrar."
 ---
 
 Llevas años optimizando campañas en Google Ads. Ajustando audiencias en Meta. [Probando creatividades en TikTok](https://yamato.digital/blog/tiktok-shop-espana-200-millones-marca). Y de repente, el canal más importante del marketing digital en 2026 no es una red social ni un buscador. Es una conversación.

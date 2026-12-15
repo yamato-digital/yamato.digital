@@ -1,9 +1,10 @@
 ---
 slug: "no-sales-en-google-ni-en-chatgpt"
-title: "No sales en Google. No sales en ChatGPT. No sales, en general."
+title: "No sales en Google ni en ChatGPT: por qué no te citan"
 date: "2026-03-16"
 cover: "/assets/blog/no-sales-en-google-no-sales-en-chatgpt-no-sales-en-general.webp"
-excerpt: "Haz una prueba ahora mismo. Abre ChatGPT y pregúntale quién hace lo que tú haces en tu sector. O ve a Perplexity y busca la mejor solución para el problema que resuelve tu producto…"
+excerpt: "Puedes salir primero en Google y no existir para ChatGPT. Y al revés. Por qué las IAs no citan tu web y qué tienes que cambiar para que empiecen a hacerlo."
+keywords: "visibilidad en IA, aparecer en ChatGPT, ChatGPT no cita mi web, GEO, AI Overviews, SEO e inteligencia artificial"
 ---
 
 Haz una prueba ahora mismo. Abre ChatGPT y pregúntale quién hace lo que tú haces en tu sector. O ve a Perplexity y busca la mejor solución para el problema que resuelve tu producto.

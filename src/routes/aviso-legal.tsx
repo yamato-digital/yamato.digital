@@ -6,7 +6,7 @@ export const Route = createFileRoute("/aviso-legal")({
     legalHead(
       "/aviso-legal",
       "Aviso legal | YAMATO",
-      "Datos del titular de yamato.digital y condiciones de uso del sitio web.",
+      "Aviso legal de yamato.digital: titular, NIF, domicilio y datos registrales de YAMATO DIGITAL, S.L., contacto y condiciones de uso del sitio web.",
     ),
   component: AvisoLegalPage,
 });
