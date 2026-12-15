@@ -1,6 +1,6 @@
 ---
 slug: "startups-espana-no-escalan-y-no-es-el-producto"
-title: "El 95% de las startups españolas no escala. Y no es un problema de producto."
+title: "Por qué el 95% de las startups españolas no escala"
 date: "2026-10-05"
 cover: "/assets/blog/el-95-de-las-startups-espanolas-no-escala-y-no-es-un-problema-de-producto.webp"
 excerpt: "El 95% de las startups españolas no logra escalar. Los datos de 2026 apuntan a ventas y caja, no a producto. Así se decide el GTM desde arriba."

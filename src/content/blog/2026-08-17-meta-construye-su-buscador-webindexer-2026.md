@@ -1,6 +1,6 @@
 ---
 slug: "meta-construye-su-buscador-webindexer-2026"
-title: "Meta está construyendo su propio buscador. Tu robots.txt ya está votando."
+title: "Meta construye su buscador. Tu robots.txt ya vota"
 date: "2026-08-17"
 cover: "/assets/blog/meta-esta-construyendo-su-propio-buscador-tu-robots-txt-ya-esta-votando.webp"
 excerpt: "En agosto de 2026 Meta-WebIndexer pasó del 2% al 38% del rastreo de IA. Meta monta su propio buscador y tu robots.txt decide si apareces."

@@ -1,6 +1,6 @@
 ---
 slug: "linkedin-360brew-algoritmo-2026"
-title: "LinkedIn dejó de contar tus likes. Ahora te lee. Literalmente."
+title: "LinkedIn dejó de contar tus likes. Ahora te lee"
 date: "2026-07-01"
 cover: "/assets/blog/linkedin-dejo-de-contar-tus-likes-ahora-te-lee-literalmente.webp"
 excerpt: "LinkedIn cambió su algoritmo con 360Brew, un modelo de 150.000 M de parámetros que lee tu contenido. Qué cambia y cómo adaptar tu estrategia."

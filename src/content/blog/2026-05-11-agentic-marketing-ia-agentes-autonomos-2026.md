@@ -1,9 +1,9 @@
 ---
 slug: "agentic-marketing-ia-agentes-autonomos-2026"
-title: "Agentic marketing: la IA ya ejecuta campañas enteras sola. Y ese no es el problema."
+title: "Agentic marketing: la IA ya ejecuta campañas sola"
 date: "2026-05-11"
 cover: "/assets/blog/agentic-marketing-la-ia-ya-ejecuta-campanas-enteras-sola-y-ese-no-es-el-problema.webp"
-excerpt: "La promesa es tan vieja como nueva: la IA va a hacer tu marketing por ti. Ahora con un giro. Ya no se trata de que te escriba el copy o te recomiende segmentaciones. Se trata de un…"
+excerpt: "Un equipo de agentes de IA ya lanza, ajusta y optimiza campañas sin que nadie los toque. El riesgo no está en la herramienta. Está en quién decide."
 ---
 
 La promesa es tan vieja como nueva: la IA va a hacer tu marketing por ti. Ahora con un giro. Ya no se trata de que te escriba el copy o te recomiende segmentaciones. Se trata de un equipo entero de agentes autónomos —estrategia, contenido, compliance, media buying— que ejecutan campañas de principio a fin sin que tú toques nada.

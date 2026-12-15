@@ -1,6 +1,6 @@
 ---
 slug: "google-ask-advisor-marketing-2026"
-title: "Google acaba de poner un agente IA al mando de tu marketing. Es muy cómodo. Y muy peligroso."
+title: "Ask Advisor: Google pone una IA a dirigir tu marketing"
 date: "2026-06-01"
 cover: "/assets/blog/google-acaba-de-poner-un-agente-ia-al-mando-de-tu-marketing-es-muy-comodo-y-muy-peligroso.webp"
 excerpt: "Google Marketing Live 2026 trajo el anuncio que llevábamos meses esperando. O temiendo. Depende de a quién preguntes."

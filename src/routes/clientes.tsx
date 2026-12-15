@@ -9,12 +9,14 @@ export const Route = createFileRoute("/clientes")({
       { title: "Clientes | YAMATO" },
       {
         name: "description",
-        content: "Empresas con las que hemos trabajado. Estrategia, dirección y ejecución de marketing.",
+        content:
+          "Apodemia, 1forAll, Contasimple y otras empresas que han puesto su dirección de marketing en manos de YAMATO. Qué hicimos y qué movió en su negocio.",
       },
       { property: "og:title", content: "Clientes | YAMATO" },
       {
         property: "og:description",
-        content: "Empresas con las que hemos trabajado. Estrategia, dirección y ejecución de marketing.",
+        content:
+          "Apodemia, 1forAll, Contasimple y otras empresas que han puesto su dirección de marketing en manos de YAMATO. Qué hicimos y qué movió en su negocio.",
       },
       { property: "og:url", content: "https://yamato.digital/clientes" },
     ],

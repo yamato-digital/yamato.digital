@@ -16,12 +16,14 @@ export const Route = createFileRoute("/contacto")({
       { title: "Contacto con tu Fractional CMO | YAMATO" },
       {
         name: "description",
-        content: "Hablemos. YAMATO es tu dirección de marketing independiente. Reserva, WhatsApp, email y LinkedIn.",
+        content:
+          "Reserva 30 minutos con Ignacio Goñi, tu Fractional CMO, o escríbenos por WhatsApp, email o LinkedIn. Si no te convencemos, te lo diremos antes de colgar.",
       },
       { property: "og:title", content: "Contacto con tu Fractional CMO | YAMATO" },
       {
         property: "og:description",
-        content: "Hablemos. YAMATO es tu dirección de marketing independiente.",
+        content:
+          "Reserva 30 minutos con Ignacio Goñi, tu Fractional CMO, o escríbenos por WhatsApp, email o LinkedIn. Si no te convencemos, te lo diremos antes de colgar.",
       },
       { property: "og:url", content: "https://yamato.digital/contacto" },
     ],

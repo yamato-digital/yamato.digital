@@ -1,9 +1,10 @@
 ---
 slug: "retail-media-canal-publicitario-espana-2026"
-title: "Carrefour ya no es un súper. Es un medio publicitario (y tu marca no aparece)"
+title: "Retail media en España: Carrefour ya vende anuncios"
 date: "2026-05-26"
 cover: "/assets/blog/carrefour-ya-no-es-un-super-es-un-medio-publicitario-y-tu-marca-no-aparece.webp"
-excerpt: "Si tu marca vende un producto que está en el lineal de Carrefour, El Corte Inglés o Amazon, tu peor pesadilla ya no es Meta subiendo el CPM. Es que tu competidor pague para aparece…"
+excerpt: "El retail media movió 872,8 M€ en España en 2024. Tu competidor ya paga por salir antes que tú en Carrefour, El Corte Inglés o Amazon. Qué hacer ya."
+keywords: "retail media España, retail media 2026, Unlimitail, Amazon Ads, publicidad en retailers, El Corte Inglés"
 ---
 
 Si tu marca vende un producto que está en el lineal de Carrefour, El Corte Inglés o Amazon, tu peor pesadilla ya no es Meta subiendo el CPM. Es que tu competidor pague para aparecer **antes** que tú dentro de la propia tienda donde compra tu cliente.

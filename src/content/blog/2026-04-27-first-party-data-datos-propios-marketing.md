@@ -36,7 +36,7 @@ Tres fuerzas convergen este año para convertir los datos propios en el activo m
 
 Aquí viene la parte que pocos dicen en voz alta: muchas marcas tienen los datos, pero no hacen nada con ellos. Tienen una lista de 10.000 correos que recibe el mismo newsletter genérico cada mes. Tienen un CRM con 500 contactos que nadie actualiza. Tienen datos de navegación en su web que jamás se han usado para personalizar un anuncio.
 
-Recopilar datos sin activarlos es como tener un Ferrari en el garaje sin el carné de conducir. Bonito de ver, inútil en la práctica. (Si quieres profundizar a diario en este tipo de ideas sobre marketing digital, [Pulso Diario](https://yamato.digital/pulso-diario) es la newsletter donde las desarrollamos.)
+Recopilar datos sin activarlos es como tener un Ferrari en el garaje sin el carné de conducir. Bonito de ver, inútil en la práctica. (Si quieres profundizar a diario en este tipo de ideas sobre marketing digital, [Pulso Diario](https://pulsodiario.igonigonzalez.com/) es la newsletter donde las desarrollamos.)
 
 La activación es el paso que falta: conectar esos datos entre canales, enriquecerlos con comportamiento real y usarlos para segmentar mejor tus campañas, personalizar tus comunicaciones y entender qué le importa realmente a cada cliente. Según el [State of Personalization Report de Twilio Segment](https://segment.com/state-of-personalization-report/), el 92% de las empresas usa la IA para personalizar la experiencia del cliente — y los datos propios son el combustible que la hace funcionar. El dato ya no es "nice to have". Es el terreno de juego.
 

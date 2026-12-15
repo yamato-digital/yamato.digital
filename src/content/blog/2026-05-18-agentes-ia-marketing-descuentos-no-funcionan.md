@@ -1,9 +1,9 @@
 ---
 slug: "agentes-ia-marketing-descuentos-no-funcionan"
-title: "Tu mejor cliente es un agente de IA. No le importan tus descuentos."
+title: "Tu mejor cliente es una IA. Y pasa de tus descuentos"
 date: "2026-05-18"
 cover: "/assets/blog/tu-mejor-cliente-es-un-agente-de-ia-no-le-importan-tus-descuentos.webp"
-excerpt: "Mientras lees esto, alguien le está comprando algo a tu marca sin haber visitado tu web. No es magia. Es un agente de IA decidiendo por una persona real, en una conversación con Ch…"
+excerpt: "Un agente de IA ya compra por tus clientes sin pisar tu web. La urgencia, los cupones y los precios tachados no le mueven. Las reseñas y el precio, sí."
 ---
 
 Mientras lees esto, alguien le está comprando algo a tu marca sin haber visitado tu web. No es magia. Es un agente de IA decidiendo por una persona real, en una conversación con ChatGPT, con Gemini o con un asistente integrado en una app que ya casi nadie nombra porque ya forma parte del sistema operativo del móvil.

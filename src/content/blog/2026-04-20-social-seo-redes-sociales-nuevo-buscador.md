@@ -1,9 +1,9 @@
 ---
 slug: "social-seo-redes-sociales-nuevo-buscador"
-title: "Tu cliente ya no te busca en Google: las redes sociales son el nuevo buscador"
+title: "Social SEO: las redes sociales son el nuevo buscador"
 date: "2026-04-20"
 cover: "/assets/blog/tu-cliente-ya-no-te-busca-en-google-las-redes-sociales-son-el-nuevo-buscador.webp"
-excerpt: "Hay algo que probablemente ya has hecho esta semana sin darte cuenta: abrir TikTok o Instagram para buscar un restaurante, una receta, o ese producto que viste en un reel. No abris…"
+excerpt: "Tu cliente busca restaurantes, recetas y productos en TikTok e Instagram antes que en Google. Si tu marca no sale ahí, no existe. Qué hacer esta semana."
 ---
 
 Hay algo que probablemente ya has hecho esta semana sin darte cuenta: abrir TikTok o Instagram para buscar un restaurante, una receta, o [ese producto que viste en un reel](https://yamato.digital/blog/tiktok-shop-espana-200-millones-marca). No abriste Google. No escribiste en la barra de direcciones. Fuiste directo a la red social.

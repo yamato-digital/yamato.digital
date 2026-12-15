@@ -16,7 +16,7 @@ export const Route = createFileRoute("/politica-cookies")({
     legalHead(
       "/politica-cookies",
       "Política de cookies | YAMATO",
-      "Qué cookies usa yamato.digital, para qué sirven y cómo cambiar tu consentimiento.",
+      "Qué cookies usa yamato.digital, para qué sirve cada una y cómo aceptar, rechazar o cambiar tu consentimiento en cualquier momento desde el propio sitio.",
     ),
   component: PoliticaCookiesPage,
 });

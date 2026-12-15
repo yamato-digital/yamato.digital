@@ -19,6 +19,7 @@ export interface BlogPost {
   slug: string;
   title: string;
   date: string; // ISO
+  updated?: string; // ISO, opcional: última actualización de contenido
   excerpt: string;
   cover?: string;
   keywords?: string;
@@ -53,6 +54,7 @@ const posts: BlogPost[] = Object.entries(modules)
       slug,
       title: data.title ?? slug,
       date: data.date ?? "",
+      updated: data.updated || undefined,
       excerpt: data.excerpt ?? "",
       cover: data.cover || undefined,
       keywords: data.keywords || undefined,

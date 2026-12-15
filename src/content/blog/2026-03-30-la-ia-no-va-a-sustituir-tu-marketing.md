@@ -1,9 +1,9 @@
 ---
 slug: "la-ia-no-va-a-sustituir-tu-marketing"
-title: "La IA no va a sustituir tu marketing. Va a dejar en evidencia que no tenías uno."
+title: "La IA no sustituirá tu marketing. Lo va a retratar"
 date: "2026-03-30"
 cover: "/assets/blog/la-ia-no-va-a-sustituir-tu-marketing-va-a-dejar-en-evidencia-que-no-tenias-uno.webp"
-excerpt: "Llevas meses escuchando que la inteligencia artificial va a revolucionar el marketing. Que los agentes de IA van a crear campañas solas. Que la hiperpersonalización va a hacer que…"
+excerpt: "Agentes que lanzan campañas solos, hiperpersonalización, IA en todo. La IA no va a sustituir tu marketing: va a dejar en evidencia que no tenías uno."
 ---
 
 Llevas meses escuchando que la inteligencia artificial va a revolucionar el marketing. Que [los agentes de IA van a crear campañas solas](https://yamato.digital/blog/agentic-marketing-ia-agentes-autonomos-2026). Que la hiperpersonalización va a hacer que cada cliente reciba el mensaje perfecto en el momento exacto.
