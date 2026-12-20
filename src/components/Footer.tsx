@@ -50,15 +50,22 @@ const socialLinks = [
 export function Footer() {
   return (
     <footer className="bg-ink text-paper">
-      <div className="flex flex-col gap-10 px-6 sm:px-10 lg:px-20 xl:px-28 py-12 md:flex-row md:items-start md:justify-between md:gap-12">
-        <div className="md:self-end">
-          <img src={logoWhite.url} alt="YAMATO" className="h-10 w-auto" />
+      <div className="flex flex-col gap-10 px-6 sm:px-10 lg:px-20 xl:px-28 py-12 xl:flex-row xl:items-start xl:justify-between xl:gap-12">
+        <div className="xl:self-end">
+          {/* Ancho fijo y alto automático: si la columna se estrecha, el logo escala sin deformarse. */}
+          <img
+            src={logoWhite.url}
+            alt="YAMATO"
+            width={1319}
+            height={201}
+            className="block h-auto w-[262px] max-w-full"
+          />
           <p className="mt-3 text-sm text-paper/60">
             Tu Fractional CMO ·&nbsp;Desde Madrid para el mundo entero
           </p>
           <p className="mt-6 text-sm text-paper/40">© {new Date().getFullYear()} YAMATO</p>
         </div>
-        <nav aria-label="Secciones" className="grid grid-cols-2 gap-x-12 gap-y-8 text-sm md:shrink-0 md:grid-cols-3 md:gap-x-16">
+        <nav aria-label="Secciones" className="grid grid-cols-2 gap-x-12 gap-y-8 text-sm sm:grid-cols-3 sm:gap-x-12 xl:shrink-0 xl:gap-x-16">
           {footerSections.map((section) => (
             <div key={section.title}>
               <p className="mb-3 text-xs uppercase tracking-[0.01em] text-paper/40">
@@ -76,7 +83,7 @@ export function Footer() {
             </div>
           ))}
         </nav>
-        <div className="text-sm md:shrink-0">
+        <div className="text-sm xl:shrink-0">
           <p className="mb-3 text-xs uppercase tracking-[0.01em] text-paper/40">Conectar</p>
           <a
             href={`mailto:${CTA_LINKS.email}`}
