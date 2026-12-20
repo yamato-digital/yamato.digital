@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { Link, useRouterState } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import logoBlack from "@/assets/logo-yamato-black.png";
 import { CTA_LINKS } from "@/lib/cta";
 
@@ -19,18 +19,64 @@ const headerLinks = [
 ] as const;
 
 const GUTTER = "px-6 sm:px-10 lg:px-16 xl:px-28";
+// Duración del fundido al cerrar el menú (ms). Coincide con `duration-300`.
+const FADE_MS = 300;
+
+// Cada página monta su propio <Nav>, así que al navegar desde el menú el abierto se
+// desmonta. Este testigo pide al <Nav> de la página nueva que arranque con el menú
+// abierto y lo desvanezca, para que la página anterior no asome entre medias.
+let menuHandoff = false;
+
 const HOVER =
   "transition-colors duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)] hover:text-[#0000FF]";
 
 export function Nav() {
-  const [isOpen, setIsOpen] = useState(false);
+  // "closing": el menú sigue montado y se desvanece antes de ocultarse.
+  // El testigo se limpia en el efecto, no aquí: StrictMode llama dos veces al
+  // inicializador en desarrollo.
+  const [phase, setPhase] = useState<"closed" | "open" | "closing">(() =>
+    menuHandoff ? "open" : "closed",
+  );
+  const isOpen = phase !== "closed";
+  const pathname = useRouterState({
+    select: (s) => (s.resolvedLocation ?? s.location).pathname,
+  });
+
+  // Llegamos desde el menú de la página anterior: pintamos el menú opaco un frame y
+  // luego lo desvanecemos sobre la página nueva, ya renderizada debajo.
+  const startedOpen = useRef(phase === "open");
+  useEffect(() => {
+    menuHandoff = false;
+    if (!startedOpen.current) return;
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() =>
+        setPhase((current) => (current === "open" ? "closing" : current)),
+      );
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  // Si la ruta cambia sin desmontar este <Nav>, también cerramos con fundido.
+  const firstPath = useRef(pathname);
+  useEffect(() => {
+    if (pathname === firstPath.current) return;
+    firstPath.current = pathname;
+    menuHandoff = false;
+    setPhase((current) => (current === "open" ? "closing" : current));
+  }, [pathname]);
+
+  useEffect(() => {
+    if (phase !== "closing") return;
+    const timer = window.setTimeout(() => setPhase("closed"), FADE_MS);
+    return () => window.clearTimeout(timer);
+  }, [phase]);
 
   useEffect(() => {
     if (!isOpen) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Escape") setPhase("closing");
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -39,7 +85,13 @@ export function Nav() {
     };
   }, [isOpen]);
 
-  const close = () => setIsOpen(false);
+  const close = () => setPhase("closing");
+  // Enlace a otra página: no cerramos en el clic; el menú tapa la página actual hasta
+  // que la nueva está lista y allí se desvanece. Enlace a la página actual: cerramos ya.
+  const onNavigate = (to: string) => () => {
+    if (to === pathname) close();
+    else menuHandoff = true;
+  };
 
   return (
     <>
@@ -77,7 +129,7 @@ export function Nav() {
               aria-label="Abrir menú"
               aria-expanded={isOpen}
               aria-controls="menu-principal"
-              onClick={() => setIsOpen(true)}
+              onClick={() => setPhase("open")}
               className="grid h-11 w-[45px] place-items-center text-ink"
             >
               <svg width="45" height="7" viewBox="0 0 45 7" aria-hidden="true">
@@ -100,7 +152,7 @@ export function Nav() {
         role="dialog"
         aria-modal="true"
         aria-label="Menú principal"
-        className={`fixed inset-0 z-50 grid grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto bg-paper text-ink md:grid-cols-2 md:grid-rows-1 ${GUTTER}`}
+        className={`fixed inset-0 z-50 grid transition-opacity duration-300 ease-out motion-reduce:transition-none ${phase === "closing" ? "pointer-events-none opacity-0" : "opacity-100"} grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto bg-paper text-ink md:grid-cols-2 md:grid-rows-1 ${GUTTER}`}
       >
         <button
           type="button"
@@ -117,7 +169,7 @@ export function Nav() {
         <div className="py-6 md:border-r md:border-ink md:pr-[34px]">
           <Link
             to="/"
-            onClick={close}
+            onClick={onNavigate("/")}
             aria-label="YAMATO, inicio"
             className="flex h-11 w-max max-w-full items-center md:h-auto md:w-2/3 md:items-start md:pt-1.5"
           >
@@ -137,7 +189,7 @@ export function Nav() {
             className="flex flex-1 flex-col items-start justify-center text-[44px] font-normal leading-none tracking-[-0.02em] md:py-10 md:text-[clamp(44px,4.17vw,90px)]"
           >
             {menuItems.map((item) => (
-              <Link key={item.to} to={item.to} onClick={close} className="link-underline-reveal">
+              <Link key={item.to} to={item.to} onClick={onNavigate(item.to)} className="link-underline-reveal">
                 {item.label}
               </Link>
             ))}
