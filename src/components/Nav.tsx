@@ -1,4 +1,4 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useRouter, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import logoBlack from "@/assets/logo-yamato-black.png";
 import { CTA_LINKS } from "@/lib/cta";
@@ -19,8 +19,9 @@ const headerLinks = [
 ] as const;
 
 const GUTTER = "px-6 sm:px-10 lg:px-16 xl:px-28";
-// Duración del fundido al cerrar el menú (ms). Coincide con `duration-300`.
-const FADE_MS = 300;
+// Fundido del menú, al abrir y al cerrar (ms). Coincide con `duration-[450ms]`.
+const FADE_MS = 450;
+const FADE = "transition-opacity duration-[450ms] ease-[cubic-bezier(0.4,0,0.2,1)] motion-reduce:transition-none";
 
 // Cada página monta su propio <Nav>, así que al navegar desde el menú el abierto se
 // desmonta. Este testigo pide al <Nav> de la página nueva que arranque con el menú
@@ -31,13 +32,14 @@ const HOVER =
   "transition-colors duration-500 ease-[cubic-bezier(0.165,0.84,0.44,1)] hover:text-[#0000FF]";
 
 export function Nav() {
-  // "closing": el menú sigue montado y se desvanece antes de ocultarse.
+  // "opening" y "closing": el menú está montado y transparente, entrando o saliendo.
   // El testigo se limpia en el efecto, no aquí: StrictMode llama dos veces al
   // inicializador en desarrollo.
-  const [phase, setPhase] = useState<"closed" | "open" | "closing">(() =>
+  const [phase, setPhase] = useState<"closed" | "opening" | "open" | "closing">(() =>
     menuHandoff ? "open" : "closed",
   );
   const isOpen = phase !== "closed";
+  const router = useRouter();
   const pathname = useRouterState({
     select: (s) => (s.resolvedLocation ?? s.location).pathname,
   });
@@ -62,8 +64,22 @@ export function Nav() {
     if (pathname === firstPath.current) return;
     firstPath.current = pathname;
     menuHandoff = false;
-    setPhase((current) => (current === "open" ? "closing" : current));
+    setPhase((current) => (current === "closed" ? current : "closing"));
   }, [pathname]);
+
+  // Al abrir: se pinta un frame transparente y luego pasa a opaco, para que el fundido
+  // de entrada arranque. Mientras, precargamos las secciones del menú: así, al pulsar
+  // una, la página nueva está lista al momento y el menú no se queda congelado.
+  useEffect(() => {
+    if (phase !== "opening") return;
+    for (const item of menuItems) router.preloadRoute({ to: item.to }).catch(() => {});
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() =>
+        setPhase((current) => (current === "opening" ? "open" : current)),
+      );
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [phase, router]);
 
   useEffect(() => {
     if (phase !== "closing") return;
@@ -129,7 +145,7 @@ export function Nav() {
               aria-label="Abrir menú"
               aria-expanded={isOpen}
               aria-controls="menu-principal"
-              onClick={() => setPhase("open")}
+              onClick={() => setPhase("opening")}
               className="grid h-11 w-[45px] place-items-center text-ink"
             >
               <svg width="45" height="7" viewBox="0 0 45 7" aria-hidden="true">
@@ -152,7 +168,7 @@ export function Nav() {
         role="dialog"
         aria-modal="true"
         aria-label="Menú principal"
-        className={`fixed inset-0 z-50 grid transition-opacity duration-300 ease-out motion-reduce:transition-none ${phase === "closing" ? "pointer-events-none opacity-0" : "opacity-100"} grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto bg-paper text-ink md:grid-cols-2 md:grid-rows-1 ${GUTTER}`}
+        className={`fixed inset-0 z-50 grid ${FADE} ${phase === "open" ? "opacity-100" : "opacity-0"} ${phase === "closing" ? "pointer-events-none" : ""} grid-cols-1 grid-rows-[auto_minmax(0,1fr)] overflow-y-auto bg-paper text-ink md:grid-cols-2 md:grid-rows-1 ${GUTTER}`}
       >
         <button
           type="button"
