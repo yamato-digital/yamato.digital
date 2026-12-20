@@ -41,7 +41,7 @@ const FAQ = [
 export const Route = createFileRoute("/fractional-cmo")({
   head: () => ({
     meta: [
-      { title: "Fractional CMO en España: dirección externa | YAMATO" },
+      { title: "Fractional CMO en España: dirección de marketing | YAMATO" },
       {
         name: "description",
         content:
@@ -52,7 +52,7 @@ export const Route = createFileRoute("/fractional-cmo")({
         content:
           "fractional CMO, director de marketing externo, director de marketing a tiempo parcial, CMO externo España, cuánto cuesta un CMO",
       },
-      { property: "og:title", content: "Fractional CMO en España: dirección externa | YAMATO" },
+      { property: "og:title", content: "Fractional CMO en España: dirección de marketing | YAMATO" },
       {
         property: "og:description",
         content:
