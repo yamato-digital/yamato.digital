@@ -274,7 +274,7 @@ function Fit() {
                 "Te apetece monetizar contactos que ya tienes, sin convertirte en comercial.",
               ].map((t) => (
                 <li key={t} className="flex gap-4 text-lg leading-relaxed md:text-xl">
-                  <span aria-hidden className="mt-2 inline-block h-px w-6 shrink-0 bg-ink" />
+                  <span aria-hidden className="mt-2 inline-block h-0 w-6 shrink-0 border-t border-ink" />
                   <span>{t}</span>
                 </li>
               ))}
@@ -289,7 +289,7 @@ function Fit() {
                 "Vas a presentarnos a tu cuñado que tiene una pizzería.",
               ].map((t) => (
                 <li key={t} className="flex gap-4 text-lg leading-relaxed text-muted-ink md:text-xl">
-                  <span aria-hidden className="mt-2 inline-block h-px w-6 shrink-0 bg-current" />
+                  <span aria-hidden className="mt-2 inline-block h-0 w-6 shrink-0 border-t border-current" />
                   <span>{t}</span>
                 </li>
               ))}
