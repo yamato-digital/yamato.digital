@@ -281,12 +281,18 @@ i {
   font-style: inherit;
 }
 
-/* Ocultar el widget de privacidad de Cookiebot solo en pantallas móviles */
-@media screen and (max-width: 768px) {
-  #CookiebotWidget-body,
-  #CookiebotWidget,
-  .CookiebotWidget {
-    display: none !important;
-  }
+/* Sin el botón flotante de Cookiebot (abajo a la izquierda) en ningún tamaño. Para cambiar
+   el consentimiento está el botón de /politica-cookies, enlazada en el pie. */
+#CookiebotWidget-body,
+#CookiebotWidget,
+.CookiebotWidget {
+  display: none !important;
+}
+
+/* El banner de Cookiebot usa la Inter de la web. Con su `sans-serif` genérico heredaba
+   los "ss01"/"ss02" del body, pensados para Inter, y en otras fuentes salían letras raras. */
+#CybotCookiebotDialog,
+#CybotCookiebotDialog * {
+  font-family: var(--font-sans) !important;
 }
 
