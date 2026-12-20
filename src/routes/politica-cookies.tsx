@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { LEGAL, LegalPage, legalHead } from "@/components/LegalPage";
-import { COOKIEBOT_CBID } from "@/lib/cookiebot";
 
+/** ID del dominio en Cookiebot (Implementación). El banner se carga desde GTM. */
+const COOKIEBOT_CBID = "4accb2a9-0017-4204-acf6-debc977fb6d6";
 
 declare global {
   interface Window {
