@@ -130,7 +130,7 @@ ${SERVICE_LEVERS.map(
 `,
   },
   "/fractional-cmo": {
-    title: "Fractional CMO en España: dirección externa | YAMATO",
+    title: "Fractional CMO en España: dirección de marketing | YAMATO",
     description:
       "Qué es un Fractional CMO, cuánto cuesta en España y cuándo compensa frente a un CMO en plantilla o una agencia.",
     body: `# Fractional CMO. Dirección de marketing sin contratar a un CMO.
