@@ -162,7 +162,7 @@ Pasos:
 | HTTPS page has internal links to HTTP / Page has links to redirect | Cambiar el enlace por la URL final `https://` en el `.md` o en el componente. Es un cambio de enlace, no de texto, y no cuenta en ningún límite de posts. |
 | Redirect chain, 3XX redirect, HTTP to HTTPS redirect, 4XX/5XX | Solo proponer (con la línea exacta para `vercel.json` si aplica). Las redirecciones a propósito de `vercel.json` y `REDIRECTED_POSTS` son esperadas. |
 | Page has only one dofollow incoming internal link, páginas huérfanas | Solo proponer enlaces internos concretos (desde qué post y con qué texto); se pueden aplicar como los 1–2 enlaces de la sección 4 si ese post ya se toca. |
-| Changed pages not submitted to IndexNow | Solo proponer (IndexNow se configura fuera del repo). |
+| Changed pages not submitted to IndexNow | Solo proponer (los avisos los envía `.github/workflows/indexnow.yml` con `scripts/indexnow.mjs` tras cada despliegue de producción). |
 | Date modified missing or not updated after content change, Article page missing machine-readable dates | Corregir en la plantilla (`src/routes/blog.$slug.tsx`): `datePublished` sale de `date` y `dateModified` de un campo opcional `updated` del frontmatter (añadirlo al parser de `src/lib/blog.ts`), o de `date` si no existe. Si hace falta, mostrar también la fecha visible con `<time datetime>`. Nunca inventar fechas ni poner la fecha del día: un cambio de title/excerpt del agente no es un cambio de contenido y no actualiza `updated`. |
 | Page and SERP titles do not match | Solo proponer: comparar el title de la página con el que muestra Google y, si el post entra en la sección 4, ajustar el title. Que Google quite « \| YAMATO» no es un problema. |
 | Title tag changed, Meta description changed, H1 tag changed, Word count changed | Informativos: ignorar, salvo que el cambio no venga de ningún PR conocido. |
@@ -276,4 +276,4 @@ Al terminar: `cd "<raíz del repo>" && git worktree remove "$WT"` (si no hubo PR
 
 - **Slack**: sin canal definido. Cuando lo haya, publicar el resumen allí tras abrir el PR.
 - **Citas en IA (AI Overviews, ChatGPT)**: fuera por ahora; la API de Ahrefs está en plan gratuito (de Ahrefs solo se lee Site Audit desde la web, sección 1f) y Semrush no tiene unidades de API.
-- **Tráfico desde IA**: el PR #40 añade Vercel Web Analytics. Cuando esté en `main` y tenga datos, añadir al informe las visitas por referrer (chatgpt.com, perplexity.ai, gemini…) con la herramienta `aggregate_pageviews` del conector de Vercel (proyecto `yamato-digital`).
+- **Tráfico desde IA**: Vercel Web Analytics ya está en `main`. Cuando tenga datos, añadir al informe las visitas por referrer (chatgpt.com, perplexity.ai, gemini…) con la herramienta `aggregate_pageviews` del conector de Vercel (proyecto `yamato-digital`).
