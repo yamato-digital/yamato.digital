@@ -9,13 +9,13 @@ import { EXECUTION_MODEL } from "@/lib/services";
 export const Route = createFileRoute("/quienes-somos")({
   head: () => ({
     meta: [
-      { title: "Quiénes somos | YAMATO" },
+      { title: "Quiénes somos: un CMO que firma y su equipo | YAMATO" },
       {
         name: "description",
         content:
           "Un CMO que firma lo que piensa y un equipo senior que no tienes que fichar. Fractional CMO independiente en Madrid.",
       },
-      { property: "og:title", content: "Quiénes somos | YAMATO" },
+      { property: "og:title", content: "Quiénes somos: un CMO que firma y su equipo | YAMATO" },
       {
         property: "og:description",
         content: "Un CMO que firma lo que piensa y un equipo senior que no tienes que fichar.",

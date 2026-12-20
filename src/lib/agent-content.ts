@@ -38,7 +38,7 @@ export interface AgentDocument {
 
 const PAGES: Record<string, { title: string; description: string; body: string }> = {
   "/": {
-    title: "YAMATO | Tu Fractional CMO.",
+    title: "YAMATO | Tu Fractional CMO",
     description:
       "Fractional CMO independiente en Madrid. Un director de marketing a tiempo parcial que se sienta en tu comité y responde del número.",
     body: `# Tu Fractional CMO
@@ -257,7 +257,7 @@ ${GROWTH_FAQ.map((f) => `**${f.q}** ${f.a}`).join("\n\n")}
 `,
   },
   "/quienes-somos": {
-    title: "Quiénes somos | YAMATO",
+    title: "Quiénes somos: un CMO que firma y su equipo | YAMATO",
     description: "Un CMO que firma lo que piensa y un equipo senior que no tienes que fichar.",
     body: `# Quiénes somos | YAMATO
 

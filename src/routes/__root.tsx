@@ -109,7 +109,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "YAMATO" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:title", content: "YAMATO | Fractional CMO independiente en Madrid" },
-      { name: "twitter:title", content: "YAMATO | Fractional CMO independiente en Madrid" },
       { property: "og:description", content: "Dirigimos, asesoramos y ejecutamos lo que mueve tu negocio. De la startup a la corporación." },
       { name: "twitter:description", content: "Dirigimos, asesoramos y ejecutamos lo que mueve tu negocio. De la startup a la corporación." },
       { property: "og:image", content: OG_IMAGE_URL },
