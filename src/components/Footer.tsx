@@ -50,8 +50,10 @@ const socialLinks = [
 export function Footer() {
   return (
     <footer className="bg-ink text-paper">
-      <div className="flex flex-col gap-10 px-6 sm:px-10 lg:px-20 xl:px-28 py-12 xl:flex-row xl:items-start xl:justify-between xl:gap-12">
-        <div className="xl:self-end">
+      <div className="flex flex-col gap-10 px-6 sm:px-10 lg:px-20 xl:px-28 py-12 xl:grid xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] xl:items-start xl:gap-12">
+        {/* En xl: rejilla 1fr · auto · 1fr, así las secciones quedan centradas respecto a la
+            página y el logo arranca a la altura de sus títulos. */}
+        <div>
           {/* Ancho fijo y alto automático: si la columna se estrecha, el logo escala sin deformarse. */}
           <img
             src={logoWhite.url}
@@ -65,7 +67,7 @@ export function Footer() {
           </p>
           <p className="mt-6 text-sm text-paper/40">© {new Date().getFullYear()} YAMATO</p>
         </div>
-        <nav aria-label="Secciones" className="grid grid-cols-2 gap-x-12 gap-y-8 text-sm sm:grid-cols-3 sm:gap-x-12 xl:shrink-0 xl:gap-x-16">
+        <nav aria-label="Secciones" className="grid grid-cols-2 gap-x-12 gap-y-8 text-sm sm:grid-cols-3 sm:gap-x-12 xl:gap-x-16">
           {footerSections.map((section) => (
             <div key={section.title}>
               <p className="mb-3 text-xs uppercase tracking-[0.01em] text-paper/40">
@@ -83,7 +85,7 @@ export function Footer() {
             </div>
           ))}
         </nav>
-        <div className="text-sm xl:shrink-0">
+        <div className="text-sm xl:justify-self-end">
           <p className="mb-3 text-xs uppercase tracking-[0.01em] text-paper/40">Conectar</p>
           <a
             href={`mailto:${CTA_LINKS.email}`}
