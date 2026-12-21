@@ -301,7 +301,7 @@ function Network() {
             <ul className="mt-5 space-y-4 text-muted-ink">
               {NETWORK_REASONS.map((t) => (
                 <li key={t} className="flex gap-4 text-lg leading-relaxed">
-                  <span aria-hidden className="mt-3.5 inline-block h-px w-6 shrink-0 bg-current" />
+                  <span aria-hidden className="mt-3.5 inline-block h-0 w-6 shrink-0 border-t border-current" />
                   <span>{t}</span>
                 </li>
               ))}
