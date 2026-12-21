@@ -85,7 +85,21 @@ const TEAM = [
   {
     name: "José Luis García Benito",
     role: "Business Development Representative",
-    bio: "Senior Associate en PwC. Usa su red y sus contactos para identificar clientes potenciales y agendarles la reunión comercial.",
+    bio: (
+      <>
+        Senior Associate en PwC y fundador de{" "}
+        <a
+          href="https://alumnigrow.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-ink underline underline-offset-2 transition-colors hover:text-[#0000FF]"
+        >
+          Alumni Grow
+        </a>
+        . Usa su red y sus contactos para identificar clientes potenciales y agendarles la reunión
+        comercial.
+      </>
+    ),
     focus: "Desarrollo de negocio",
     portrait: PORTRAITS.joseLuis,
   },
