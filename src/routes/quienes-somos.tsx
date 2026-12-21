@@ -286,7 +286,7 @@ function Network() {
           <div className="md:col-span-7">
             <Eyebrow>La red</Eyebrow>
             <h3 className="mt-6 font-serif text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.05] tracking-tight">
-              Llevan años haciendo lo suyo. Y solo trabajan cuando hace falta lo suyo.
+              Cada uno, el mejor en lo suyo. Llevan años demostrándolo.
             </h3>
             <p className="mt-6 text-lg leading-relaxed text-muted-ink md:text-xl">
               Entran en cada proyecto según lo que ese proyecto necesita. No son una plantilla.
