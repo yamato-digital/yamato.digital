@@ -1,5 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { Link, useRouter, useRouterState } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import logoBlack from "@/assets/logo-yamato-black.png";
 import { CTA_LINKS } from "@/lib/cta";
 
@@ -24,6 +24,25 @@ const HOVER =
 
 export function Nav() {
   const [isOpen, setIsOpen] = useState(false);
+  const router = useRouter();
+  const pathname = useRouterState({
+    select: (s) => (s.resolvedLocation ?? s.location).pathname,
+  });
+
+  // Al abrir, precargamos las secciones del menú: al pulsar una, la página nueva está
+  // lista al momento y el cambio es inmediato, como con los enlaces de la cabecera.
+  useEffect(() => {
+    if (!isOpen) return;
+    for (const item of menuItems) router.preloadRoute({ to: item.to }).catch(() => {});
+  }, [isOpen, router]);
+
+  // Si la ruta cambia sin desmontar este <Nav>, cerramos el menú.
+  const firstPath = useRef(pathname);
+  useEffect(() => {
+    if (pathname === firstPath.current) return;
+    firstPath.current = pathname;
+    setIsOpen(false);
+  }, [pathname]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -40,6 +59,13 @@ export function Nav() {
   }, [isOpen]);
 
   const close = () => setIsOpen(false);
+  // Enlace a otra página: no cerramos en el clic. Si cerrásemos, asomaría un instante
+  // la página actual mientras carga la nueva (p. ej. el vídeo de la portada). Cada
+  // página monta su propio <Nav>, así que el menú desaparece justo cuando la nueva se
+  // pinta: un cambio inmediato. Enlace a la página actual: no hay navegación, cerramos ya.
+  const onNavigate = (to: string) => () => {
+    if (to === pathname) close();
+  };
 
   return (
     <>
@@ -117,7 +143,7 @@ export function Nav() {
         <div className="py-6 md:border-r md:border-ink md:pr-[34px]">
           <Link
             to="/"
-            onClick={close}
+            onClick={onNavigate("/")}
             aria-label="YAMATO, inicio"
             className="flex h-11 w-max max-w-full items-center md:h-auto md:w-2/3 md:items-start md:pt-1.5"
           >
@@ -137,7 +163,7 @@ export function Nav() {
             className="flex flex-1 flex-col items-start justify-center text-[44px] font-normal leading-none tracking-[-0.02em] md:py-10 md:text-[clamp(44px,4.17vw,90px)]"
           >
             {menuItems.map((item) => (
-              <Link key={item.to} to={item.to} onClick={close} className="link-underline-reveal">
+              <Link key={item.to} to={item.to} onClick={onNavigate(item.to)} className="link-underline-reveal">
                 {item.label}
               </Link>
             ))}
