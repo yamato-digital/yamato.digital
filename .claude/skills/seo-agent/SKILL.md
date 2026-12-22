@@ -28,7 +28,11 @@ Agente de flujo con aprobación humana: **propone en un PR, nunca publica**. Tod
 
 ### 1. Datos de Search Console (Claude in Chrome)
 
-Usa Claude in Chrome (lee antes la skill `chrome-browser`) en el navegador **Helium**, que la extensión lista como «IGG». Ahí están las sesiones de Search Console, Bing y Ahrefs; en Chrome, Bing y Ahrefs no tienen sesión (comprobado el 15/12/2026). Antes de abrir nada, llama a `list_connected_browsers` y, si el navegador en uso no es «IGG», selecciónalo con `select_browser`. Si «IGG» no está conectado o Search Console pide iniciar sesión, **para** y dilo; no inventes datos.
+Usa Claude in Chrome (lee antes la skill `chrome-browser`) en el navegador **Helium**. Ahí están las sesiones de Search Console, Bing y Ahrefs; en Chrome, Bing y Ahrefs no tienen sesión (comprobado el 15/12/2026). Antes de abrir nada, llama a `list_connected_browsers` e identifica Helium por su `deviceId`, no por el nombre: la lista puede mostrarlo como «Browser 1», «IGG» u otro (comprobado el 22/12/2026).
+
+- Si aparece el `deviceId` `72bdaeb1-a520-4a04-94b0-64f22366199d`, ese es Helium. Si no es el que está en uso, selecciónalo con `select_browser`.
+- Si no aparece, sigue solo si hay un único navegador conectado y compruebas que es Helium: con `Get-CimInstance Win32_Process`, sube por los procesos padre de cada `chrome-native-host.exe`; todos deben colgar de `...\imput\Helium\Application\chrome.exe`. Anota el `deviceId` nuevo en el informe.
+- Si no hay ninguno conectado, hay varios y ninguno tiene ese `deviceId`, no puedes confirmar que es Helium o Search Console pide iniciar sesión, **para** y dilo; no inventes datos.
 
 Propiedad: `sc-domain:yamato.digital`. Search Console va ~3 días por detrás, así que usa dos ventanas de 28 días terminando hace 3 días (fechas `AAAAMMDD`):
 
