@@ -67,7 +67,7 @@ Nosotros vendemos [Fractional CMO](https://yamato.digital/fractional-cmo), así 
 
 No competimos con tu agencia. La dirigimos. Decidimos qué hay que pedirle, la briefamos y le exigimos. Si hace bien su trabajo, se queda. Si no, somos los que te lo dicen. Y no ganamos nada recomendándote cambiarla, salvo que la ejecución pase a llevarla YAMATO.
 
-El incentivo de quedarnos lo cortamos con fecha: los encargos duran entre seis y doce meses. Menos no tiene sentido: necesitamos un mínimo de tres meses para que la aguja empiece a moverse, y al principio se mueve poco. Si a los doce seguimos siendo imprescindibles, lo hemos hecho mal. Cada CMO lleva dos clientes como máximo, para que tu empresa no sea la cuarta pestaña de nadie.
+El incentivo de quedarnos lo cortamos con fecha: los encargos duran entre seis y doce meses. Menos no tiene sentido: necesitamos un mínimo de tres meses para que la aguja empiece a moverse, y al principio se mueve poco. Si a los doce seguimos siendo imprescindibles, lo hemos hecho mal.
 
 Y el incentivo de cobrar pase lo que pase lo cortamos con el modelo Growth Partner: una parte de nuestros honorarios depende de lo que se mueve en tu negocio. No de cuánto inviertes en medios. No de cuántas horas facturamos.
 

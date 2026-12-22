@@ -58,9 +58,9 @@ Fíjate en que casi nunca es "una cosa o la otra". La combinación con más sent
 
 ## Dónde entra YAMATO
 
-Ese es el hueco en el que trabajamos. Entramos como [Fractional CMO](https://yamato.digital/fractional-cmo): unos días al mes, con silla en el comité de dirección, fijando estrategia y KPIs y dirigiendo también a las agencias y proveedores que ya tienes. Si una agencia está haciendo bien su trabajo, se queda. Si no, somos los que te lo dicen.
+Ese es el hueco en el que trabajamos. Entramos como [Fractional CMO](https://yamato.digital/fractional-cmo): las horas que necesites, con silla en el comité de dirección, fijando estrategia y KPIs y dirigiendo también a las agencias y proveedores que ya tienes. Si una agencia está haciendo bien su trabajo, se queda. Si no, somos los que te lo dicen.
 
-Cada CMO de YAMATO lleva dos clientes como máximo, porque con más nadie piensa tu marketing, solo lo atiende. Los encargos duran entre seis y doce meses: el tiempo de fijar el rumbo, ordenar el equipo y dejarlo funcionando. Si al año seguimos siendo imprescindibles, lo hemos hecho mal.
+Los encargos duran entre seis y doce meses: el tiempo de fijar el rumbo, ordenar el equipo y dejarlo funcionando. Si al año seguimos siendo imprescindibles, lo hemos hecho mal.
 
 Y la parte que nos diferencia en precio: trabajamos como Growth Partner. Una parte de nuestros honorarios depende de lo que se mueve en tu negocio, no de cuánto inviertes en medios ni de cuántas horas facturamos. Si el plan que firmamos no funciona, no debería salirnos gratis. Si quieres ver cómo se aplica eso a decisiones de go-to-market, [lo contamos aquí](https://yamato.digital/blog/startups-espana-no-escalan-y-no-es-el-producto).
 

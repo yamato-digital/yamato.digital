@@ -73,7 +73,7 @@ Lo que sí toca es contestar a nuestras tres preguntas. Si las hacemos, nos las 
 
 **Equivocarse y que duela.** Nuestros honorarios no dependen de lo que inviertes en medios. [Nos medimos por lo que mueves en tu negocio](https://yamato.digital/quienes-somos). Es lo que hace que nuestro "no" valga algo.
 
-**Autoridad, no tareas.** El [Fractional CMO](https://yamato.digital/fractional-cmo) va unos días al mes con firma, prioridad y silla en el comité — ese sitio donde se discute con finanzas y a veces se pierde. Y con fecha de caducidad: entre seis y doce meses. Si al año seguimos siendo imprescindibles, lo hemos hecho mal.
+**Autoridad, no tareas.** El [Fractional CMO](https://yamato.digital/fractional-cmo) va las horas que necesites, con firma, prioridad y silla en el comité — ese sitio donde se discute con finanzas y a veces se pierde. Y con fecha de caducidad: entre seis y doce meses. Si al año seguimos siendo imprescindibles, lo hemos hecho mal.
 
 Quien lo diseña lo firma y responde de ello.
 

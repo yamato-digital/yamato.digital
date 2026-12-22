@@ -10,7 +10,7 @@ const WHEN_IT_MAKES_SENSE = "¿Cuándo tiene sentido y cuándo no?";
 
 /*
  * Reglas de dedicación (internas; las horas no se publican).
- * - Máximo 2 clientes a la vez por CMO (esta sí se publica, en "Qué hace un Fractional CMO").
+ * - Máximo 2 clientes a la vez por CMO (interna, no se publica).
  * - Mínimo 10 h/mes por cliente. Por debajo no se puede mover el negocio.
  * - En el comité de dirección del cliente se sienta uno de nuestros CMO.
  */
@@ -22,7 +22,7 @@ const FAQ = [
   },
   {
     q: "¿Cuánto cuesta un Fractional CMO en España?",
-    a: "Un CMO en plantilla en España cuesta entre 80.000 y 140.000 € al año más variable. Un Fractional CMO se contrata por días al mes, lo que suele situar la inversión entre el 20% y el 40% de ese coste, sin indemnizaciones ni proceso de selección.",
+    a: "Un CMO en plantilla en España cuesta entre 80.000 y 140.000 € al año más variable. Un Fractional CMO se contrata por horas al mes, lo que suele situar la inversión entre el 20% y el 40% de ese coste, sin indemnizaciones ni proceso de selección.",
   },
   {
     q: WHEN_IT_MAKES_SENSE,
@@ -118,8 +118,8 @@ function FractionalCmoPage() {
               Fractional CMO. Dirección de marketing sin contratar a un CMO.
             </h1>
             <p className="mt-8 text-lg leading-relaxed text-muted-ink md:text-xl">
-              Un Fractional CMO es un director de marketing externo que trabaja para tu empresa unos días
-              al mes, con responsabilidad real sobre la estrategia, el equipo y los números. Alguien que dirige:
+              Un Fractional CMO es un director de marketing externo que trabaja para tu empresa las horas
+              que necesites, con responsabilidad real sobre la estrategia, el equipo y los números. Alguien que dirige:
               decide qué se hace, con quién y por qué, y responde del resultado.
             </p>
             <RadiografiaCta location="fractional-hero" className="mt-10" />
@@ -153,7 +153,7 @@ function FractionalCmoPage() {
           <div className="mx-auto max-w-3xl">
             <Eyebrow>Qué hace un Fractional CMO</Eyebrow>
             <h3 className="font-serif text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight tracking-[-0.01em]">
-              Lo mismo que un CMO. Menos días al mes.
+              Lo mismo que un CMO. Menos horas al mes.
             </h3>
             <div className="mt-10 max-w-xl space-y-8 text-lg leading-relaxed text-muted-ink md:text-xl">
               <p>
@@ -177,9 +177,6 @@ function FractionalCmoPage() {
                 encuentren, da igual dónde busquen: buscadores, ChatGPT, Perplexity o lo que venga.
               </p>
             </div>
-            <p className="mt-12 max-w-2xl font-serif text-[clamp(1.5rem,2.6vw,2.25rem)] leading-[1.15] tracking-[-0.01em]">
-              Cada CMO lleva dos clientes como máximo. Con más, nadie piensa tu marketing: solo lo atiende.
-            </p>
             <div className="mt-12 flex flex-col items-start gap-10">
               <p className="max-w-xl text-lg leading-relaxed text-muted-ink md:text-xl">
                 Se contrata de tres formas: solo CMO, CMO con equipo o un proyecto cerrado.
