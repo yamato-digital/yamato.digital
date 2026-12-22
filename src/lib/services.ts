@@ -64,9 +64,9 @@ export const HOME_SERVICES_TITLE = "Tres formas de trabajar que se adaptan a tu 
 export const HOME_SERVICES_INTRO =
   "Una vez que sepamos cuál de las 3 situaciones se adapta a tu negocio, metemos las palancas que hacen falta activar:";
 
-// Ejecución nombra Paid Media a petición de Ignacio; ver TODO de paid arriba.
+// Ejecución no nombra Paid Media: el paid puro se deriva a partners, como en /servicios.
 export const HOME_SERVICE_LEVERS =
-  "Estrategia y dirección · Mentoría y gestión de equipos · Go-to-Market · Growth marketing · IA aplicada · Ejecución (Paid Media, CRM, Social Media y un largo etcétera).";
+  "Estrategia y dirección · Mentoría y gestión de equipos · Go-to-Market · Growth marketing · IA aplicada · Ejecución (SEO, GEO, CRM, web y automatización).";
 
 export interface ServiceLever {
   /** Titular: el problema que resuelve. */

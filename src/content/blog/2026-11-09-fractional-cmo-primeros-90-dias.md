@@ -79,7 +79,7 @@ El diagnóstico no es un informe de 80 páginas que nadie lee. Es un documento c
 
 Cada CMO lleva dos clientes como máximo. En el mes 1 eso marca la diferencia entre entender tu negocio y atenderlo entre otras cinco reuniones.
 
-Los encargos duran entre seis y doce meses porque 90 días es el mínimo para que algo se mueva, no el final. Y como una parte de nuestros honorarios depende de lo que se mueve en tu negocio, tres meses de entregables sin decisiones también nos cuestan dinero a nosotros. Lo que cuesta todo esto frente a un CMO en plantilla o una agencia [lo desmontamos aquí](https://yamato.digital/blog/cuanto-cuesta-fractional-cmo-2026-cmo-interno-agencia).
+Los encargos duran entre seis y doce meses porque 90 días es el mínimo para que algo se mueva, no el final. Y como nos medimos por lo que mueves en tu negocio, tres meses de entregables sin decisiones tampoco nos valen a nosotros. Lo que cuesta todo esto frente a un CMO en plantilla o una agencia [lo desmontamos aquí](https://yamato.digital/blog/cuanto-cuesta-fractional-cmo-2026-cmo-interno-agencia).
 
 ## La pregunta del día 90
 

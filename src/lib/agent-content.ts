@@ -135,7 +135,7 @@ ${SERVICE_LEVERS.map(
       "Qué es un Fractional CMO, cuánto cuesta en España y cuándo compensa frente a un CMO en plantilla o una agencia.",
     body: `# Fractional CMO. Dirección de marketing sin contratar a un CMO.
 
-Un Fractional CMO es un director de marketing externo que trabaja para tu empresa unos días al mes, con responsabilidad real sobre la estrategia, el equipo y los números. Alguien que dirige: decide qué se hace, con quién y por qué, y responde del resultado.
+Un Fractional CMO es un director de marketing externo que trabaja para tu empresa las horas que necesites, con responsabilidad real sobre la estrategia, el equipo y los números. Alguien que dirige: decide qué se hace, con quién y por qué, y responde del resultado.
 
 ## El problema
 
@@ -175,7 +175,7 @@ ${FIRST_90_DAYS.map((r) => `| ${r.period} | ${r.work} | ${r.outcome} |`).join("\
 
 **¿Qué es un Fractional CMO?** Un director de marketing externo a tiempo parcial, con responsabilidad real sobre estrategia, equipo y resultados. No es un consultor que entrega un PDF: dirige.
 
-**¿Cuánto cuesta en España?** Un CMO en plantilla cuesta 80.000–140.000 € al año más variable. Un Fractional CMO se contrata por días al mes, normalmente entre el 20% y el 40% de ese coste, sin indemnizaciones ni proceso de selección.
+**¿Cuánto cuesta en España?** Un CMO en plantilla cuesta 80.000–140.000 € al año más variable. Un Fractional CMO se contrata por horas al mes, normalmente entre el 20% y el 40% de ese coste, sin indemnizaciones ni proceso de selección.
 
 **¿Cuándo tiene sentido?** Si facturas lo suficiente para invertir en marketing pero no para pagar un CMO senior, si tienes equipo que ejecuta sin dirección, o si vas a lanzar producto o mercado. Si solo necesitas manos para campañas, lo que te hace falta es ejecución, y te lo decimos en la primera llamada. ¿Y si ya tienes un CMO? [Así entramos sin quitarle la silla](${SITE_URL}/index.md).
 

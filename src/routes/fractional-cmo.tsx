@@ -22,7 +22,7 @@ const FAQ = [
   },
   {
     q: "¿Cuánto cuesta un Fractional CMO en España?",
-    a: "Un CMO en plantilla en España cuesta entre 80.000 y 140.000 € al año más variable. Un Fractional CMO se contrata por días al mes, lo que suele situar la inversión entre el 20% y el 40% de ese coste, sin indemnizaciones ni proceso de selección.",
+    a: "Un CMO en plantilla en España cuesta entre 80.000 y 140.000 € al año más variable. Un Fractional CMO se contrata por horas al mes, lo que suele situar la inversión entre el 20% y el 40% de ese coste, sin indemnizaciones ni proceso de selección.",
   },
   {
     q: WHEN_IT_MAKES_SENSE,
@@ -118,8 +118,8 @@ function FractionalCmoPage() {
               Fractional CMO. Dirección de marketing sin contratar a un CMO.
             </h1>
             <p className="mt-8 text-lg leading-relaxed text-muted-ink md:text-xl">
-              Un Fractional CMO es un director de marketing externo que trabaja para tu empresa unos días
-              al mes, con responsabilidad real sobre la estrategia, el equipo y los números. Alguien que dirige:
+              Un Fractional CMO es un director de marketing externo que trabaja para tu empresa las horas
+              que necesites, con responsabilidad real sobre la estrategia, el equipo y los números. Alguien que dirige:
               decide qué se hace, con quién y por qué, y responde del resultado.
             </p>
             <RadiografiaCta location="fractional-hero" className="mt-10" />
@@ -153,7 +153,7 @@ function FractionalCmoPage() {
           <div className="mx-auto max-w-3xl">
             <Eyebrow>Qué hace un Fractional CMO</Eyebrow>
             <h3 className="font-serif text-[clamp(1.75rem,3.5vw,2.75rem)] leading-tight tracking-[-0.01em]">
-              Lo mismo que un CMO. Menos días al mes.
+              Lo mismo que un CMO. Menos horas al mes.
             </h3>
             <div className="mt-10 max-w-xl space-y-8 text-lg leading-relaxed text-muted-ink md:text-xl">
               <p>

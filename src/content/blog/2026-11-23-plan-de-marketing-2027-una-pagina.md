@@ -67,7 +67,7 @@ Tampoco la escribe un junior con buena voluntad y una plantilla descargada. La e
 
 ## Cómo lo hacemos en YAMATO
 
-Esa es la silla que ocupa un [Fractional CMO](https://yamato.digital/fractional-cmo): dirección de marketing con responsabilidad real sobre la estrategia, el equipo y los números, unos días al mes y sin contratar a un CMO en plantilla.
+Esa es la silla que ocupa un [Fractional CMO](https://yamato.digital/fractional-cmo): dirección de marketing con responsabilidad real sobre la estrategia, el equipo y los números, las horas que necesites y sin contratar a un CMO en plantilla.
 
 Lo que publicamos de nuestros primeros 90 días va en la misma línea que esta página. Del día 1 al 30, diagnóstico y prioridades por escrito. Del 31 al 60, estrategia, KPIs y plan, y orden en el equipo y los proveedores. Del 61 al 90, primeras palancas en marcha y medidas. El diagnóstico no es un informe de 80 páginas que nadie lee: es un documento corto que termina en decisiones, y el cuadro de mando es uno que el comité entiende sin traductor. Lo contamos con detalle en [los primeros 90 días con un Fractional CMO](https://yamato.digital/blog/fractional-cmo-primeros-90-dias).
 
