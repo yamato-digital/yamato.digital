@@ -49,12 +49,11 @@ El síntoma se ve desde fuera: cambias de agencia cada año o dos y el problema 
 
 **Las dos cosas**, en la mayoría de empresas en crecimiento. No compiten. Una decide y la otra ejecuta. Lo que no funciona es pedirle a una que haga el trabajo de la otra.
 
-## Cinco preguntas para la reunión comercial
+## Cuatro preguntas para la reunión comercial
 
 Sirven para las dos opciones. Hazlas tal cual y mira la cara:
 
 - ¿Qué me recomendarías dejar de hacer, aunque reduzca tu factura?
-- ¿Qué pasa con tus honorarios si el número no se mueve?
 - ¿Quién decide cómo se reparte el presupuesto entre canales?
 - ¿Quién va a trabajar en mi cuenta, y cuántas cuentas más lleva?
 - ¿Cuándo dejas de hacerme falta?
@@ -63,7 +62,7 @@ Si a la última te responden "nunca", ya sabes qué incentivo estás comprando.
 
 ## Cómo lo resolvemos en YAMATO
 
-Nosotros vendemos [Fractional CMO](https://yamato.digital/fractional-cmo), así que nos tocan las mismas cinco preguntas. Estas son nuestras respuestas.
+Nosotros vendemos [Fractional CMO](https://yamato.digital/fractional-cmo), así que nos tocan las mismas cuatro preguntas. Estas son nuestras respuestas.
 
 No competimos con tu agencia. La dirigimos. Decidimos qué hay que pedirle, la briefamos y le exigimos. Si hace bien su trabajo, se queda. Si no, somos los que te lo dicen. Y no ganamos nada recomendándote cambiarla, salvo que la ejecución pase a llevarla YAMATO.
 
