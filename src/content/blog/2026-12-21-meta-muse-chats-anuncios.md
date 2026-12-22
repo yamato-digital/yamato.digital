@@ -2,7 +2,7 @@
 slug: "meta-muse-chats-anuncios"
 title: "Meta va a leer tus chats con su IA para venderte anuncios"
 date: "2026-12-21"
-cover: "https://images.unsplash.com/photo-1682941664177-7920d0e59418?fm=jpg&q=80&w=1600&auto=format&fit=crop"
+cover: "/assets/blog/meta-muse-chats-anuncios.webp"
 excerpt: "Meta usará lo que le cuentas a Muse, su IA, para los anuncios de Instagram y Facebook. Qué cambia, qué pasa en Europa y qué conversaciones desperdicias tú."
 keywords: "Meta Muse, Interests Meta, anuncios Instagram, segmentación Meta Ads, publicidad con IA, datos propios, RGPD publicidad, conversaciones con clientes"
 ---
