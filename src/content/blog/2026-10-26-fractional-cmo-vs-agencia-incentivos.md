@@ -3,7 +3,7 @@ slug: "fractional-cmo-vs-agencia-incentivos"
 title: "Fractional CMO o agencia de marketing: ¿cuál elegir?"
 date: "2026-10-26"
 cover: "/assets/blog/fractional-cmo-o-agencia-cual-elegir.webp"
-excerpt: "Una agencia gana cuando haces más. Un Fractional CMO debería ganar cuando vendes más. Cuándo te conviene cada uno y cinco preguntas antes de firmar."
+excerpt: "Una agencia gana cuando haces más. Un Fractional CMO debería ganar cuando vendes más. Cuándo te conviene cada uno y cuatro preguntas antes de firmar."
 keywords: "fractional CMO o agencia de marketing, fractional CMO vs agencia, agencia o fractional CMO, incentivos agencia marketing, dirección de marketing externa, startups España"
 ---
 
