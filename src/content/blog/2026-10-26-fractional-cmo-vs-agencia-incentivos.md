@@ -4,7 +4,7 @@ title: "Fractional CMO o agencia de marketing: ¿cuál elegir?"
 date: "2026-10-26"
 cover: "/assets/blog/fractional-cmo-o-agencia-cual-elegir.webp"
 excerpt: "Una agencia gana cuando haces más. Un Fractional CMO debería ganar cuando vendes más. Cuándo te conviene cada uno y cinco preguntas antes de firmar."
-keywords: "fractional CMO o agencia de marketing, fractional CMO vs agencia, agencia o fractional CMO, incentivos agencia marketing, dirección de marketing externa, growth partner, startups España"
+keywords: "fractional CMO o agencia de marketing, fractional CMO vs agencia, agencia o fractional CMO, incentivos agencia marketing, dirección de marketing externa, startups España"
 ---
 
 Hay un dato de este año que resume bastante bien la relación de las empresas con sus agencias. Según el <a href="https://www.agencycore.org/agency-core-2026/" target="_blank" rel="noopener noreferrer">estudio Agency Core 2026</a>, hecho sobre 579 responsables de agencia y 400 de sus clientes, el **91%** de los clientes dice que su agencia les hace más probable cumplir sus objetivos. Y el **42%** piensa reducir esa relación en los próximos doce meses.
@@ -69,7 +69,7 @@ No competimos con tu agencia. La dirigimos. Decidimos qué hay que pedirle, la b
 
 El incentivo de quedarnos lo cortamos con fecha: los encargos duran entre seis y doce meses. Menos no tiene sentido: necesitamos un mínimo de tres meses para que la aguja empiece a moverse, y al principio se mueve poco. Si a los doce seguimos siendo imprescindibles, lo hemos hecho mal. Cada CMO lleva dos clientes como máximo, para que tu empresa no sea la cuarta pestaña de nadie.
 
-Y el incentivo de cobrar pase lo que pase lo cortamos con el modelo Growth Partner: una parte de nuestros honorarios depende de lo que se mueve en tu negocio. No de cuánto inviertes en medios. No de cuántas horas facturamos.
+El incentivo de que gastes más no lo tenemos: nuestros honorarios no dependen de lo que inviertes en medios. Nos medimos por lo que mueves en tu negocio.
 
 La parte incómoda: también ejecutamos (Google Ads, Social Ads, SEO, CRM). Y en cuanto ejecutamos, tenemos el mismo incentivo que cualquier agencia. Por eso solo lo hacemos cuando la estrategia es nuestra y respondemos del resultado. Ejecutar el plan de otro nos convertiría exactamente en lo que este post critica.
 

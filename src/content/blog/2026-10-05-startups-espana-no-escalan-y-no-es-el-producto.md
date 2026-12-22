@@ -4,7 +4,7 @@ title: "Por qué el 95% de las startups españolas no escala"
 date: "2026-10-05"
 cover: "/assets/blog/el-95-de-las-startups-espanolas-no-escala-y-no-es-un-problema-de-producto.webp"
 excerpt: "El 95% de las startups españolas no logra escalar. Los datos de 2026 apuntan a ventas y caja, no a producto. Así se decide el GTM desde arriba."
-keywords: "go-to-market España, ICP, canal de ventas, pricing, growth partner, Fractional CMO, startups España 2026"
+keywords: "go-to-market España, ICP, canal de ventas, pricing, Fractional CMO, startups España 2026"
 ---
 
 En lo que llevamos de 2026, el ecosistema español de startups ha levantado 2.059 millones de euros en seis meses, repartidos en 193 operaciones, según el <a href="https://www.bankinter.com/blog/noticias-bankinter/informe-inversion-startups-1s-2026-fundacion-innovacion" target="_blank" rel="noopener noreferrer">Observatorio de Startups de la Fundación Innovación Bankinter</a>. Suena a buena noticia y, en parte, lo es. Pero hay un dato dentro del dato que cambia la lectura: once megarrondas se llevaron 1.197 millones, el 58% de todo lo invertido. Sin ellas, el mercado habría caído un 9%, hasta los 862 millones.
@@ -37,9 +37,9 @@ Funciona hasta que deja de funcionar. Y para entonces ya se ha gastado la ronda.
 
 ## Dónde entra YAMATO, y dónde no
 
-Esto es, literalmente, el trabajo de Growth Partner que hacemos en YAMATO: no ejecutar campañas mejor que la agencia anterior, sino sentarnos en la decisión de GTM antes de que se tome por defecto. Definir el ICP con criterio de negocio, no de marketing. Elegir un canal y matar los otros cuatro. Poner un precio que se pueda defender delante de un inversor. Y ser, durante los meses que dura el encargo, la persona con autoridad real para cerrar lo que no funciona.
+Esto es, literalmente, el trabajo que hacemos en YAMATO: no ejecutar campañas mejor que la agencia anterior, sino sentarnos en la decisión de GTM antes de que se tome por defecto. Definir el ICP con criterio de negocio, no de marketing. Elegir un canal y matar los otros cuatro. Poner un precio que se pueda defender delante de un inversor. Y ser, durante los meses que dura el encargo, la persona con autoridad real para cerrar lo que no funciona.
 
-Lo hacemos como [Fractional CMO](https://yamato.digital/fractional-cmo): dirección con silla en el comité, no un informe más que alguien archiva. Y una parte de nuestros honorarios depende de lo que el negocio mueve, no de las horas que facturamos — porque si el GTM que diseñamos no funciona, no debería ser gratis para nosotros tampoco.
+Lo hacemos como [Fractional CMO](https://yamato.digital/fractional-cmo): dirección con silla en el comité, no un informe más que alguien archiva. Y nos medimos por lo que mueves en tu negocio, no por lo que inviertes en medios.
 
 Lo que no hacemos es vender el mismo GTM a los veinte clientes del mismo sector. El ICP de tu empresa no es el de tu competidor, aunque el pricing lo copiéis los dos.
 
