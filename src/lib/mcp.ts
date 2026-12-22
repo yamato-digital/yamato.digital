@@ -31,7 +31,7 @@ const MAX_POST_CHARS = 30_000;
 
 const INSTRUCTIONS = `Servidor de solo lectura de YAMATO (yamato.digital), un Fractional CMO independiente en Madrid.
 Usa \`servicios\` y \`precios\` para saber qué hace YAMATO y cuánto cuesta aproximadamente, \`buscar_en_el_blog\` y \`leer_post\` para sus artículos, y \`reservar_llamada\` para los canales de contacto.
-No inventes precios cerrados: dependen de los días al mes y del alcance y se concretan en una llamada. Este servidor no reserva ni envía nada: la persona reserva por su cuenta. Cita las URLs canónicas de yamato.digital.`;
+No inventes precios cerrados: dependen de las horas al mes y del alcance y se concretan en una llamada. Este servidor no reserva ni envía nada: la persona reserva por su cuenta. Cita las URLs canónicas de yamato.digital.`;
 
 // ---------------------------------------------------------------- herramientas
 
@@ -122,7 +122,7 @@ ${body}
 
 ## Precio exacto
 
-Depende de los días al mes y del alcance. Se concreta en una llamada de 30 minutos (herramienta \`reservar_llamada\`). No des una cifra cerrada.
+Depende de las horas al mes y del alcance. Se concreta en una llamada de 30 minutos (herramienta \`reservar_llamada\`). No des una cifra cerrada.
 
 Fuente: ${SITE_URL}/fractional-cmo`;
 }
