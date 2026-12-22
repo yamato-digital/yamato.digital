@@ -77,6 +77,8 @@ Nuestros primeros 90 días son los que publicamos en la página de [Fractional C
 
 El diagnóstico no es un informe de 80 páginas que nadie lee. Es un documento corto que termina en decisiones. Con las agencias que ya tienes no competimos: las dirigimos. Les cambiamos el brief y les ponemos un número. Si hacen bien su trabajo, se quedan. Si no, te lo decimos.
 
+Cada CMO lleva dos clientes como máximo. En el mes 1 eso marca la diferencia entre entender tu negocio y atenderlo entre otras cinco reuniones.
+
 Los encargos duran entre seis y doce meses porque 90 días es el mínimo para que algo se mueva, no el final. Y como una parte de nuestros honorarios depende de lo que se mueve en tu negocio, tres meses de entregables sin decisiones también nos cuestan dinero a nosotros. Lo que cuesta todo esto frente a un CMO en plantilla o una agencia [lo desmontamos aquí](https://yamato.digital/blog/cuanto-cuesta-fractional-cmo-2026-cmo-interno-agencia).
 
 ## La pregunta del día 90

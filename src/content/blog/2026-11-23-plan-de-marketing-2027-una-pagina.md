@@ -71,7 +71,7 @@ Esa es la silla que ocupa un [Fractional CMO](https://yamato.digital/fractional-
 
 Lo que publicamos de nuestros primeros 90 días va en la misma línea que esta página. Del día 1 al 30, diagnóstico y prioridades por escrito. Del 31 al 60, estrategia, KPIs y plan, y orden en el equipo y los proveedores. Del 61 al 90, primeras palancas en marcha y medidas. El diagnóstico no es un informe de 80 páginas que nadie lee: es un documento corto que termina en decisiones, y el cuadro de mando es uno que el comité entiende sin traductor. Lo contamos con detalle en [los primeros 90 días con un Fractional CMO](https://yamato.digital/blog/fractional-cmo-primeros-90-dias).
 
-Con tus agencias no competimos. Las dirigimos: decidimos qué se les pide y con qué número se les mide. Empezamos con tres meses, porque antes la aguja no se mueve, y después seguimos mes a mes. Lo normal es quedarnos entre seis y doce. Y no cobramos un porcentaje de lo que inviertes en medios, así que no ganamos nada con que tu plan gaste más.
+Con tus agencias no competimos. Las dirigimos: decidimos qué se les pide y con qué número se les mide. Cada CMO lleva dos clientes como máximo, porque un plan de una página exige conocer tu negocio, no atenderlo entre otras cinco reuniones. Empezamos con tres meses, porque antes la aguja no se mueve, y después seguimos mes a mes. Lo normal es quedarnos entre seis y doce. Y no cobramos un porcentaje de lo que inviertes en medios, así que no ganamos nada con que tu plan gaste más.
 
 ## Una página, una pregunta
 

@@ -108,7 +108,7 @@ const TEAM = [
 const SPECIALTIES = ["SEO", "CRM", "Contenido", "Datos", "Desarrollo", "IA", "Redes sociales"];
 
 const NETWORK_REASONS = [
-  "No pagas una estructura que alguien tiene que mantener ocupada todo el mes.",
+  "No pagas una estructura de 50 personas que alguien tiene que mantener ocupada todo el mes.",
   "No te toca el junior libre, te toca el especialista adecuado.",
   "Cuando tu proyecto cambia, el equipo cambia con él. Sin reuniones para justificar nóminas.",
 ];
@@ -280,10 +280,12 @@ function Network() {
       <div className="mx-auto max-w-7xl px-6 sm:px-10 lg:px-20 xl:px-28 pb-28">
         <div className="grid gap-12 md:grid-cols-12 md:gap-16">
           <div className="md:col-span-5">
-            <Eyebrow>La red</Eyebrow>
+            <p className="font-serif text-[clamp(7.5rem,15vw,13.75rem)] leading-[0.85] tracking-[-0.04em]">+50</p>
+            <p className="mt-5 text-sm font-semibold text-muted-ink">Colaboradores senior en la red</p>
           </div>
           <div className="md:col-span-7">
-            <h3 className="font-serif text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.05] tracking-tight">
+            <Eyebrow>La red</Eyebrow>
+            <h3 className="mt-6 font-serif text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.05] tracking-tight">
               Cada uno, el mejor en lo suyo. Llevan años demostrándolo.
             </h3>
             <p className="mt-6 text-lg leading-relaxed text-muted-ink md:text-xl">

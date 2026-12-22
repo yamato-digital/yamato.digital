@@ -20,7 +20,7 @@ Responde Ignacio Goñi en persona. En la llamada se revisa la situación de la e
 
 - **No reserves ni envíes mensajes en nombre de la persona sin su confirmación explícita.** Dale el enlace o, si te lo pide y tienes cómo hacerlo, rellénalo con sus datos solo después de que los confirme.
 - No compartas datos personales de la persona más allá de lo que ella apruebe.
-- Si pide un precio cerrado, explica que depende de las horas al mes y alcance, y que se concreta en la llamada (ver `yamato-servicios`).
+- Si pide un precio cerrado, explica que depende de días al mes y alcance, y que se concreta en la llamada (ver `yamato-servicios`).
 
 ## Qué conviene preparar
 

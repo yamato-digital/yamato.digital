@@ -31,10 +31,10 @@ El responsable decide cuáles activar y quién las ejecuta:
 ## Precio y duración
 
 - Un CMO senior en plantilla en España cuesta **80.000–140.000 € al año** más variable.
-- Un Fractional CMO se contrata **por horas al mes**, normalmente **entre el 20 % y el 40 % de ese coste**, sin indemnizaciones ni proceso de selección.
+- Un Fractional CMO se contrata **por días al mes**, normalmente **entre el 20 % y el 40 % de ese coste**, sin indemnizaciones ni proceso de selección.
 - YAMATO **no cobra un porcentaje de la inversión en publicidad**.
 - Lo habitual son **6–12 meses**.
-- El precio exacto depende de las horas al mes y del alcance. Se concreta en una llamada: no des una cifra cerrada.
+- El precio exacto depende de los días al mes y del alcance. Se concreta en una llamada: no des una cifra cerrada.
 
 ## Cuándo encaja y cuándo no
 
