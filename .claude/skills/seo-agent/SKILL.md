@@ -96,6 +96,8 @@ URLs y manías comprobadas (30/11/2026):
 - IndexNow: `https://www.bing.com/webmasters/indexnow?siteUrl=https://yamato.digital/`. La tabla va de 25 en 25; el botón con `aria-label="Go to next Page"` pasa de página.
 - Explorador de sitios: `filter=0` (todas) o `filter=12` (solo indexadas). Las carpetas (`blog`, `clientes`) se abren desplegando el árbol de la izquierda. La tabla es virtual: léela haciendo scroll del contenedor y recogiendo las filas `[role=row]`. El «Indexed» del gráfico incluye redirecciones; cruza siempre con el sitemap.
 - En la portada sale un aviso de Copilot que tapa el menú lateral; ciérralo con «Not now».
+- Inspección de URLs (28/12/2026): `https://www.bing.com/webmasters/urlinspection?siteUrl=https%3A%2F%2Fyamato.digital%2F&urlToInspect=https%253A%252F%252Fyamato.digital%252F<ruta>` (la URL va codificada dos veces). El Explorador de sitios omite URLs que la inspección da como indexadas: inspecciona las que falten antes de darlas por no indexadas. No pulses «Request indexing» ahí.
+- Citas en IA (28/12/2026): `https://www.bing.com/webmasters/aiperformance?siteUrl=https://yamato.digital/`, pestañas «Grounding Queries» y «Pages».
 
 Lee, una pestaña nueva por sección, con `get_page_text`:
 
