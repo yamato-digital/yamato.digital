@@ -238,7 +238,15 @@ function GrowthMarketingPage() {
             <div className={`mt-8 space-y-6 ${BODY}`}>
               <p>
                 El growth hacking persigue un atajo: un truco, un canal virgen, un hack de un mes. Funciona hasta que
-                lo copia el siguiente.
+                lo copia el siguiente. Aquí contamos{" "}
+                <Link
+                  to="/blog/$slug"
+                  params={{ slug: "growth-marketing-no-es-growth-hacking" }}
+                  className="link-underline link-underline-hover text-ink"
+                >
+                  por qué el growth marketing no es growth hacking
+                </Link>
+                .
               </p>
               <p>
                 Y tampoco es lo que vende una agencia de growth. Una agencia vende horas de campaña y, a menudo, cobra
