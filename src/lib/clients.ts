@@ -37,6 +37,12 @@ export const DIRECTION_CASES: DirectionCase[] = [
     result: "De unos pocos euros de MRR a más de 20.000 € al mes.",
   },
   {
+    name: "InfiniteWatch",
+    context: "Agentes de IA para empresas, con memoria y aprendizaje de cada conversación.",
+    challenge: "Que los clientes les encuentren a ellos, y no al revés.",
+    decision: "Entramos como su Fractional CMO a mejorar su inbound marketing.",
+  },
+  {
     name: "Kincode",
     context: "Plataforma SaaS que mide y optimiza la cultura organizacional con IA.",
     challenge: "Vender mejor en B2B.",
